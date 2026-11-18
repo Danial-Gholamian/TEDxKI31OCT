@@ -1656,6 +1656,102 @@ select.field__input {
   accent-color: var(--color-primary);
 }
 
+.field__hint {
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+}
+
+.field__hint.is-error {
+  color: var(--color-primary);
+}
+
+.upload {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 64px;
+  padding: 1rem;
+  font-size: var(--fs-sm);
+  background-color: var(--color-white);
+  border: 1px dashed #b5b5b5;
+  cursor: pointer;
+  transition:
+    border-color var(--transition),
+    background-color var(--transition);
+}
+
+.upload:hover,
+.upload.is-dragging {
+  border-color: var(--color-primary);
+  background-color: #fff5f6;
+}
+
+.upload:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(235, 0, 40, 0.15);
+}
+
+.upload .icon {
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+.upload__input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.upload__list {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.upload__list:empty {
+  display: none;
+}
+
+.upload__file {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.5rem 0.5rem 0.5rem 0.9rem;
+  font-size: var(--fs-sm);
+  background-color: #f4f4f4;
+}
+
+.upload__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upload__size {
+  color: var(--color-muted);
+}
+
+.upload__remove {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.upload__remove:hover {
+  color: var(--color-primary);
+}
+
+.form__captcha:empty {
+  display: none;
+}
+
 .form__trap {
   position: absolute;
   width: 1px;

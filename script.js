@@ -1,6 +1,11 @@
-// TEMP TEST: personal inbox. Should be restored to 'executiveteam@tedxki.com' before publishing.
-const CONTACT_EMAIL = 'd.gholamian@yahoo.com';
-const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+const CONTACT_EMAIL = 'executiveteam@tedxki.com';
+const FORM_ENDPOINT = 'https://tedxki-forms.tedxki.workers.dev';
+const TURNSTILE_SITE_KEY = '0x4AAAAAAGHwrxHGdDSL9ufn';
+const UPLOAD_OPTIONS = {
+  maxFiles: 3,
+  maxSize: 5 * 1024 * 1024,
+  types: ['application/pdf', 'image/jpeg', 'image/png'],
+};
 
 const EVENTS = [
   { year: 2027, theme: "To be announced", date: "To be announced", venue: "To be announced", summary: "The next TEDxKI is being planned now. The theme, speakers and tickets will be announced here first.", talks: [], hosts: [], performers: [] },
@@ -1331,6 +1336,7 @@ function initForms() {
   const forms = new Map([...document.querySelectorAll('[data-form]')].map((form) => [form.dataset.form, form]));
 
   function selectForm(name) {
+    if (forms.has(name)) renderCaptcha(forms.get(name));
     tabs.forEach((tab) => {
       const active = tab.dataset.formTab === name;
       tab.setAttribute('aria-selected', String(active));
@@ -1347,7 +1353,94 @@ function initForms() {
     if (event.detail.page === 'contact') selectForm(event.detail.tab || 'general');
   });
 
-  forms.forEach((form) => form.addEventListener('submit', (event) => submitForm(event, form)));
+  forms.forEach((form) => {
+    createUpload(form);
+    form.addEventListener('submit', (event) => submitForm(event, form));
+  });
+  loadCaptcha(() => forms.forEach((form) => !form.hidden && renderCaptcha(form)));
+}
+
+/* Attachments */
+
+function formatSize(bytes) {
+  return bytes < 1024 * 1024 ? `${Math.ceil(bytes / 1024)} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+}
+
+function createUpload(form) {
+  const zone = form.querySelector('[data-upload]');
+  const input = zone.querySelector('input');
+  const list = form.querySelector('[data-upload-list]');
+  const hint = form.querySelector('[data-upload-hint]');
+  const defaultHint = hint.textContent;
+  form.files = [];
+
+  function render(problem = '') {
+    hint.textContent = problem || defaultHint;
+    hint.classList.toggle('is-error', Boolean(problem));
+    list.replaceChildren(...form.files.map((file, index) => el('li', { class: 'upload__file' },
+      el('span', { class: 'upload__name', text: file.name }),
+      el('span', { class: 'upload__size', text: formatSize(file.size) }),
+      el('button', {
+        class: 'upload__remove',
+        type: 'button',
+        'aria-label': `Remove ${file.name}`,
+        onclick: () => {
+          form.files.splice(index, 1);
+          render();
+        },
+      }, icon('close')),
+    )));
+  }
+
+  function add(files) {
+    let problem = '';
+    [...files].forEach((file) => {
+      if (!UPLOAD_OPTIONS.types.includes(file.type)) problem = `${file.name} is not a PDF, JPG or PNG.`;
+      else if (file.size > UPLOAD_OPTIONS.maxSize) problem = `${file.name} is larger than ${formatSize(UPLOAD_OPTIONS.maxSize)}.`;
+      else if (form.files.length >= UPLOAD_OPTIONS.maxFiles) problem = `You can attach up to ${UPLOAD_OPTIONS.maxFiles} files.`;
+      else form.files.push(file);
+    });
+    input.value = '';
+    render(problem);
+  }
+
+  form.clearFiles = () => {
+    form.files = [];
+    render();
+  };
+
+  input.addEventListener('change', () => add(input.files));
+  zone.addEventListener('dragover', (event) => {
+    event.preventDefault();
+    zone.classList.add('is-dragging');
+  });
+  zone.addEventListener('dragleave', () => zone.classList.remove('is-dragging'));
+  zone.addEventListener('drop', (event) => {
+    event.preventDefault();
+    zone.classList.remove('is-dragging');
+    add(event.dataTransfer.files);
+  });
+}
+
+/* Spam check (Cloudflare Turnstile) */
+
+function loadCaptcha(onReady) {
+  if (!TURNSTILE_SITE_KEY) return;
+  window.onCaptchaReady = onReady;
+  document.head.append(el('script', {
+    src: 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onCaptchaReady',
+    async: true,
+  }));
+}
+
+function renderCaptcha(form) {
+  if (!window.turnstile || form.captchaId !== undefined) return;
+  const slot = form.querySelector('[data-turnstile]');
+  form.captchaId = window.turnstile.render(slot, { sitekey: TURNSTILE_SITE_KEY, theme: 'light', size: 'flexible' });
+}
+
+function resetCaptcha(form) {
+  if (window.turnstile && form.captchaId !== undefined) window.turnstile.reset(form.captchaId);
 }
 
 function setStatus(form, type, content) {
@@ -1359,7 +1452,7 @@ function setStatus(form, type, content) {
 
 function mailtoFallback(data, subject) {
   const body = Object.entries(data)
-    .filter(([key]) => !key.startsWith('_'))
+    .filter(([key]) => !['_honey', 'cf-turnstile-response', 'form', 'subject'].includes(key))
     .map(([key, value]) => `${key}: ${value}`)
     .join('\n');
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -1378,39 +1471,39 @@ async function submitForm(event, form) {
     return;
   }
 
-  const data = Object.fromEntries(new FormData(form));
-  if (data._honey) return;
-  delete data._honey;
-  data.consent = 'Yes';
+  const body = new FormData(form);
+  if (body.get('_honey')) return;
+  body.delete('_honey');
+  body.set('consent', 'Yes');
+  body.set('form', form.dataset.form);
+  form.files.forEach((file) => body.append('attachments', file));
 
+  const data = Object.fromEntries([...body].filter(([, value]) => typeof value === 'string'));
   const subject = `${form.dataset.subject} from ${data.name}`;
+  body.set('subject', subject);
+
   const button = form.querySelector('[type="submit"]');
   button.disabled = true;
   setStatus(form, 'info', 'Sending…');
 
-  let reason = '';
   try {
-    const response = await fetch(FORM_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ ...data, _subject: subject, _template: 'table', _captcha: 'false' }),
-    });
+    if (!FORM_ENDPOINT) throw new Error('No form endpoint set');
+    const response = await fetch(FORM_ENDPOINT, { method: 'POST', body, headers: { Accept: 'application/json' } });
     const result = await response.json().catch(() => ({}));
-    if (!response.ok || String(result.success) !== 'true') {
-      reason = result.message || `HTTP ${response.status}`;
-      throw new Error(reason);
-    }
+    if (!response.ok || !result.ok) throw new Error(result.error || 'Not sent');
 
     form.reset();
+    form.clearFiles();
     setStatus(form, 'success', 'Thank you! Your message has been sent. We usually reply within a few days.');
   } catch (error) {
-    console.warn('Form not sent:', reason || error.message);
+    console.warn('Form:', error.message);
     setStatus(form, 'error', [
       'We could not send your message right now. ',
       el('a', { class: 'text-link', href: mailtoFallback(data, subject) }, 'Send it by email instead'),
-      ` or write to ${CONTACT_EMAIL}.`,
+      form.files.length ? ' and attach your files there.' : ` or write to ${CONTACT_EMAIL}.`,
     ]);
   } finally {
+    resetCaptcha(form);
     button.disabled = false;
   }
 }

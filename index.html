@@ -21,6 +21,8 @@
     <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M9 11a3 3 0 1 0 6 0 3 3 0 0 0-6 0"/><path d="m17.657 16.657-4.243 4.243a2 2 0 0 1-2.827 0l-4.244-4.243a8 8 0 1 1 11.314 0z"/></symbol>
     <symbol id="icon-calendar" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16"/></symbol>
     <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+    <symbol id="icon-clip" viewBox="0 0 24 24"><path d="m15 7-6.5 6.5a1.5 1.5 0 0 0 3 3L18 10a3 3 0 0 0-6-6l-6.5 6.5a4.5 4.5 0 0 0 9 9L21 13"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
     <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 1 0-4 0"/><path d="M3 7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/></symbol>
     <symbol id="icon-instagram" viewBox="0 0 24 24"><path d="M4 8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><circle cx="12" cy="12" r="3"/><path d="M16.5 7.5v.01"/></symbol>
     <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M7 10v4h3v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1h3V3h-3a5 5 0 0 0-5 5v2H7z"/></symbol>
@@ -337,10 +339,21 @@
                 <label class="field__label" for="general-message">Message</label>
                 <textarea class="field__input field__input--area" id="general-message" name="message" rows="6" required></textarea>
               </div>
+              <div class="field">
+                <span class="field__label" id="general-files-label">Attachments <span class="field__optional">(optional)</span></span>
+                <label class="upload" data-upload>
+                  <input class="upload__input" type="file" multiple accept=".pdf,.jpg,.jpeg,.png" aria-labelledby="general-files-label" aria-describedby="general-files-hint">
+                  <svg class="icon"><use href="#icon-clip"></use></svg>
+                  <span><strong>Choose files</strong> or drop them here</span>
+                </label>
+                <p class="field__hint" id="general-files-hint" data-upload-hint>A CV, portfolio or images. PDF, JPG or PNG, up to 3 files and 5 MB each.</p>
+                <ul class="upload__list" data-upload-list></ul>
+              </div>
               <label class="check">
                 <input type="checkbox" name="consent" required>
-                <span>I agree that TEDxKI keeps my details to answer this message.</span>
+                <span>I agree that TEDxKI keeps my details and files to answer this message. We delete CVs once recruitment is over.</span>
               </label>
+              <div class="form__captcha" data-turnstile></div>
               <input class="form__trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
               <p class="form__status" role="status" data-form-status hidden></p>
               <button class="btn btn--primary form__submit" type="submit">
@@ -383,10 +396,21 @@
                 <label class="field__label" for="sponsor-message">Message</label>
                 <textarea class="field__input field__input--area" id="sponsor-message" name="message" rows="5" required></textarea>
               </div>
+              <div class="field">
+                <span class="field__label" id="sponsor-files-label">Attachments <span class="field__optional">(optional)</span></span>
+                <label class="upload" data-upload>
+                  <input class="upload__input" type="file" multiple accept=".pdf,.jpg,.jpeg,.png" aria-labelledby="sponsor-files-label" aria-describedby="sponsor-files-hint">
+                  <svg class="icon"><use href="#icon-clip"></use></svg>
+                  <span><strong>Choose files</strong> or drop them here</span>
+                </label>
+                <p class="field__hint" id="sponsor-files-hint" data-upload-hint>A sponsorship deck or logo. PDF, JPG or PNG, up to 3 files and 5 MB each.</p>
+                <ul class="upload__list" data-upload-list></ul>
+              </div>
               <label class="check">
                 <input type="checkbox" name="consent" required>
-                <span>I agree that TEDxKI keeps my details to answer this enquiry.</span>
+                <span>I agree that TEDxKI keeps my details and files to answer this enquiry.</span>
               </label>
+              <div class="form__captcha" data-turnstile></div>
               <input class="form__trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
               <p class="form__status" role="status" data-form-status hidden></p>
               <button class="btn btn--primary form__submit" type="submit">
