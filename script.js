@@ -29,9 +29,6 @@ const EVENTS = [
       { name: "Robert “Bob” Harris", caption: "Host", photo: "https://images.ctfassets.net/4fo2kk5ozptr/7B6UfwOrDwD4yZ0Lpy1jxl/61a8037decd7e8848a5b7df498885fe8/8.jpg?fm=webp&q=80&w=600", linkedin: "" },
     ],
     performers: [
-      { name: "Johan Ståhl", caption: "Swedish Illusionist", photo: "https://images.ctfassets.net/4fo2kk5ozptr/7dNT2z7rx9QJAi2Ir4JC9i/00831394e87912ac3ace90f5037d01fc/2.jpg?fm=webp&q=80&w=600", video: "", linkedin: "" },
-      { name: "Gravity Dance Studio", caption: "Dance Group", photo: "https://images.ctfassets.net/4fo2kk5ozptr/5DMkixj3nm0EFrh3oravsB/1c31d39b3e8eadeede9d3faa684e9be7/4.jpg?fm=webp&q=80&w=600", video: "", linkedin: "" },
-      { name: "Cosmos & the Spacetime Experience", caption: "Anton Landefjord, Ivar Selling & Arvid Barnö", photo: "https://images.ctfassets.net/4fo2kk5ozptr/peah77MkhD2QrtyelzDO4/5a5a71515ae1ded5bf36a94fe7e4a237/cosmo_cropped.JPEG?fm=webp&q=80&w=600", video: "IcwWtwJEoa8", linkedin: "" },
     ],
   },
   {
@@ -138,7 +135,6 @@ const EVENTS = [
     performers: [
       { name: "Elena Küssner", caption: "Elena is a first-year Biomedicine student and an avid climber.", photo: "https://images.ctfassets.net/4fo2kk5ozptr/4vaZSevZW1YREp9d5iudS7/2003b58139f581c35092dbb072fc8788/Elena_K__ssner.png?fm=webp&q=80&w=600", video: "z68-CgehhnI", linkedin: "" },
       { name: "Paloma Araceli Ruiz", caption: "Paloma is a current Master’s student in Biomedicine at Karolinska Institutet.", photo: "https://images.ctfassets.net/4fo2kk5ozptr/K2qIN6VRdFkH7DireRTL4/279a99cb374394cf4ee43c3d1a8fb75f/Paloma_Ruiz_de_Castroviejo_Teba.JPG?fm=webp&q=80&w=600", video: "Cj2_sNGxSwE", linkedin: "" },
-      { name: "Xinhe Xiang", caption: "Xinhe is a second-year Biomedicine student at KI, and if that doesn’t work out, she’ll become a streamer or something.", photo: "https://images.ctfassets.net/4fo2kk5ozptr/5IkYtOLVWFPkQtdpQyvclj/d5ffc2327f84cd22759b9259f58d33a6/Xinhe_Xiang.png?fm=webp&q=80&w=600", video: "", linkedin: "" },
     ],
   },
 ];
