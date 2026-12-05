@@ -842,6 +842,12 @@ h1:focus {
   gap: clamp(0.75rem, 2vw, 1.25rem);
 }
 
+@media (max-width: 639px) {
+  .tile:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (min-width: 640px) {
   .tiles {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -850,7 +856,7 @@ h1:focus {
 
 @media (min-width: 1024px) {
   .tiles {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
@@ -1447,6 +1453,9 @@ h1:focus {
 }
 
 .sponsor-group__title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
   margin-bottom: 1rem;
   font-size: 0.8rem;
   font-weight: 600;
@@ -1478,8 +1487,8 @@ h1:focus {
 .logo-tile img,
 .logo-tile canvas {
   width: auto;
-  max-width: 100%;
-  max-height: 56px;
+  max-width: 85%;
+  max-height: clamp(52px, 7vw, 84px);
   object-fit: contain;
 }
 

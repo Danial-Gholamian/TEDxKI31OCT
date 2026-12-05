@@ -29,6 +29,9 @@ const EVENTS = [
       { name: "Robert “Bob” Harris", caption: "Host", photo: "https://images.ctfassets.net/4fo2kk5ozptr/7B6UfwOrDwD4yZ0Lpy1jxl/61a8037decd7e8848a5b7df498885fe8/8.jpg?fm=webp&q=80&w=600", linkedin: "" },
     ],
     performers: [
+      { name: "Johan Ståhl", caption: "Swedish Illusionist", photo: "https://images.ctfassets.net/4fo2kk5ozptr/7dNT2z7rx9QJAi2Ir4JC9i/00831394e87912ac3ace90f5037d01fc/2.jpg?fm=webp&q=80&w=600", video: "", linkedin: "" },
+      { name: "Gravity Dance Studio", caption: "Dance Group", photo: "https://images.ctfassets.net/4fo2kk5ozptr/5DMkixj3nm0EFrh3oravsB/1c31d39b3e8eadeede9d3faa684e9be7/4.jpg?fm=webp&q=80&w=600", video: "", linkedin: "" },
+      { name: "Cosmos & the Spacetime Experience", caption: "Anton Landefjord, Ivar Selling & Arvid Barnö", photo: "https://images.ctfassets.net/4fo2kk5ozptr/peah77MkhD2QrtyelzDO4/5a5a71515ae1ded5bf36a94fe7e4a237/cosmo_cropped.JPEG?fm=webp&q=80&w=600", video: "IcwWtwJEoa8", linkedin: "" },
     ],
   },
   {
@@ -135,6 +138,7 @@ const EVENTS = [
     performers: [
       { name: "Elena Küssner", caption: "Elena is a first-year Biomedicine student and an avid climber.", photo: "https://images.ctfassets.net/4fo2kk5ozptr/4vaZSevZW1YREp9d5iudS7/2003b58139f581c35092dbb072fc8788/Elena_K__ssner.png?fm=webp&q=80&w=600", video: "z68-CgehhnI", linkedin: "" },
       { name: "Paloma Araceli Ruiz", caption: "Paloma is a current Master’s student in Biomedicine at Karolinska Institutet.", photo: "https://images.ctfassets.net/4fo2kk5ozptr/K2qIN6VRdFkH7DireRTL4/279a99cb374394cf4ee43c3d1a8fb75f/Paloma_Ruiz_de_Castroviejo_Teba.JPG?fm=webp&q=80&w=600", video: "Cj2_sNGxSwE", linkedin: "" },
+      { name: "Xinhe Xiang", caption: "Xinhe is a second-year Biomedicine student at KI, and if that doesn’t work out, she’ll become a streamer or something.", photo: "https://images.ctfassets.net/4fo2kk5ozptr/5IkYtOLVWFPkQtdpQyvclj/d5ffc2327f84cd22759b9259f58d33a6/Xinhe_Xiang.png?fm=webp&q=80&w=600", video: "", linkedin: "" },
     ],
   },
 ];
@@ -347,47 +351,60 @@ const SPONSOR_TIERS = [
   {
     id: 'platinum',
     name: 'Platinum',
-    blurb: 'Our lead partners, with the most visibility before, during and after the event.',
+    price: 'SEK 25,000+',
     benefits: [
-      'Largest logo on our sponsors page and event signage',
-      'Logo on the screens during breaks',
-      'Logo in the printed programme',
-      'Six tickets to the event',
-      'Dedicated thank-you post on our social media',
+      'All Gold benefits',
+      '4 individual social media posts',
+      'Booth at the event',
     ],
   },
   {
     id: 'gold',
     name: 'Gold',
-    blurb: 'Strong visibility for organisations that want to be part of the day.',
+    price: 'SEK 15,000+',
     benefits: [
-      'Logo on our sponsors page and event signage',
-      'Logo in the printed programme',
-      'Four tickets to the event',
-      'Thank-you post on our social media',
+      'All Silver benefits',
+      'Company mention by the host during the event',
+      '2 individual social media posts',
+      'Company logo on intermissions, videos and merch',
+      'Merchandise and promotional flyers in the goodie bag',
+      '15% discount on a seminar or workshop on event day',
     ],
   },
   {
     id: 'silver',
     name: 'Silver',
-    blurb: 'A great way to support new ideas at Karolinska Institutet.',
+    price: 'SEK 6,000+',
     benefits: [
-      'Logo on our sponsors page',
-      'Name in the printed programme',
-      'Two tickets to the event',
-      'Group thank-you post on our social media',
+      'Company logo on the brochure and website',
+      'Company mention on social media',
+      '1 individual social media post',
+      'Free tickets',
+      '15% discounted tickets',
+      'Refreshments and fika',
     ],
   },
 ];
 
-const SPONSORS = [
-  { name: 'Sponsor One', tier: 'platinum', logo: '', url: '' },
-  { name: 'Sponsor Two', tier: 'platinum', logo: '', url: '' },
-  { name: 'Sponsor Three', tier: 'gold', logo: '', url: '' },
-  { name: 'Sponsor Four', tier: 'gold', logo: '', url: '' },
-  { name: 'Sponsor Five', tier: 'silver', logo: '', url: '' },
-  { name: 'Sponsor Six', tier: 'silver', logo: '', url: '' },
+const SPONSOR_YEARS = [
+  {
+    year: 2026,
+    sponsors: [
+      { name: 'Karolinska Institutet', logo: 'images/sponsors/karolinska-institutet.png', url: 'https://ki.se' },
+      { name: 'Takeda', logo: 'images/sponsors/takeda.png', url: 'https://www.takeda.com' },
+      { name: 'Pixelgen Technologies', logo: 'images/sponsors/pixelgen.png', url: 'https://www.pixelgen.com' },
+      { name: 'Naprapathögskolan', logo: 'images/sponsors/naprapathogskolan.png', url: 'https://www.naprapathogskolan.se' },
+      { name: 'Hemköp', logo: 'images/sponsors/hemkop.png', url: 'https://www.hemkop.se' },
+      { name: 'Vitamin Well', logo: 'images/sponsors/vitamin-well.png', url: 'https://www.vitaminwell.com' },
+      { name: "Nick's", logo: 'images/sponsors/nicks.png', url: 'https://nicks.com' },
+      { name: 'Dig', logo: 'images/sponsors/dig.png', url: 'https://digsnacks.com/' },
+      { name: 'Pureness', logo: 'images/sponsors/pureness.png', url: 'https://www.pureness.se/' },
+      { name: 'The Humble Co.', logo: 'images/sponsors/the-humble-co.png', url: 'https://www.thehumble.co' },
+    ],
+  },
 ];
+
+const SPONSORS = SPONSOR_YEARS[0].sponsors;
 
 const PAGES = ['home', 'events', 'team', 'sponsors', 'contact'];
 const PAGE_ALIASES = { 'become-a-sponsor': { page: 'contact', tab: 'sponsor' } };
@@ -983,7 +1000,7 @@ function renderTiers() {
         'article',
         { class: `tier tier--${tier.id}` },
         el('h3', { class: 'tier__name', text: tier.name }),
-        el('p', { class: 'tier__blurb', text: tier.blurb }),
+        el('p', { class: 'tier__blurb', text: tier.price }),
         el('ul', { class: 'tier__list' }, tier.benefits.map((benefit) => el('li', {}, icon('check'), el('span', { text: benefit })))),
         el('a', { class: 'btn btn--ghost', href: '#become-a-sponsor', 'data-level': tier.name }, `Ask about ${tier.name}`),
       ),
@@ -1001,18 +1018,15 @@ function renderSponsorGroups() {
   const root = document.querySelector('[data-sponsor-groups]');
   if (!root) return;
 
-  SPONSOR_TIERS.forEach((tier) => {
-    const sponsors = SPONSORS.filter((sponsor) => sponsor.tier === tier.id);
-    if (!sponsors.length) return;
-
-    const tiles = sponsors.map((sponsor) => {
-      const logo = sponsorLogo(sponsor, SPONSORS.indexOf(sponsor));
+  SPONSOR_YEARS.forEach(({ year, sponsors }) => {
+    const tiles = sponsors.map((sponsor, index) => {
+      const logo = sponsorLogo(sponsor, index);
       return el('li', {}, sponsor.url
-        ? el('a', { class: 'logo-tile', href: sponsor.url, target: '_blank', rel: 'noopener' }, logo)
+        ? el('a', { class: 'logo-tile', href: sponsor.url, target: '_blank', rel: 'noopener', 'aria-label': sponsor.name }, logo)
         : el('div', { class: 'logo-tile' }, logo));
     });
 
-    root.append(el('section', {}, el('h3', { class: 'sponsor-group__title', text: `${tier.name} sponsors` }), el('ul', { class: 'logo-grid' }, tiles)));
+    root.append(el('section', {}, el('h3', { class: 'sponsor-group__title', text: `${year} sponsors` }), el('ul', { class: 'logo-grid' }, tiles)));
   });
 }
 
@@ -1448,7 +1462,7 @@ function setStatus(form, type, content) {
 
 function mailtoFallback(data, subject) {
   const body = Object.entries(data)
-    .filter(([key]) => !['_honey', 'cf-turnstile-response', 'form', 'subject'].includes(key))
+    .filter(([key]) => !['_honey', 'cf-turnstile-response', 'form', 'subject', 'team'].includes(key))
     .map(([key, value]) => `${key}: ${value}`)
     .join('\n');
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -1472,6 +1486,8 @@ async function submitForm(event, form) {
   body.delete('_honey');
   body.set('consent', 'Yes');
   body.set('form', form.dataset.form);
+  const topic = form.querySelector('select[name="team"]');
+  if (topic) body.set('topic', topic.selectedOptions[0].text);
   form.files.forEach((file) => body.append('attachments', file));
 
   const data = Object.fromEntries([...body].filter(([, value]) => typeof value === 'string'));
