@@ -1431,6 +1431,11 @@ h1:focus {
   height: 0.95rem;
 }
 
+.sponsor-stage__toggle[aria-pressed="true"] .sponsor-stage__icon-pause,
+.sponsor-stage__toggle[aria-pressed="false"] .sponsor-stage__icon-play {
+  display: none;
+}
+
 /* Sponsors: tiers */
 
 .tiers {

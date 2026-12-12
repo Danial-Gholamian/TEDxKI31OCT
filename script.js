@@ -1142,8 +1142,6 @@ function createSponsorStage(root, sponsors, options) {
   toggle.addEventListener('click', () => {
     paused = !paused;
     toggle.setAttribute('aria-pressed', String(paused));
-    toggle.querySelector('[data-icon-pause]').toggleAttribute('hidden', paused); // svg has no .hidden property
-    toggle.querySelector('[data-icon-play]').toggleAttribute('hidden', !paused);
     toggle.querySelector('span').textContent = paused ? 'Play' : 'Pause';
     update();
   });
