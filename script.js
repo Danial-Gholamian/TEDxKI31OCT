@@ -443,11 +443,10 @@ const MOSAIC_OPTIONS = {
   revealMs: 1100,
 };
 
-const HELIX_OPTIONS = {
-  holdMs: 2800,
-  twistMs: 1500,
-  logoWidth: 0.7,
-  rungsPerHalfTurn: 7,
+const STAGE_OPTIONS = {
+  intervalMs: 2800,
+  slideMs: 900,
+  phoneQuad: [[64.98, 31.19], [73.55, 26.57], [73.65, 46.78], [65.03, 47.94]],
 };
 
 const COUNTER_OPTIONS = {
@@ -1018,16 +1017,6 @@ function placeholderLogo(name, index) {
   return canvas;
 }
 
-function loadImage(src) {
-  return new Promise((resolve) => {
-    if (!src) return resolve(null);
-    const image = new Image();
-    image.onload = () => resolve(image);
-    image.onerror = () => resolve(null);
-    image.src = src;
-  });
-}
-
 function sponsorLogo(sponsor, index) {
   if (sponsor.logo) return el('img', { src: sponsor.logo, alt: sponsor.name, loading: 'lazy' });
   const canvas = placeholderLogo(sponsor.name, index);
@@ -1076,280 +1065,110 @@ function renderSponsorGroups() {
   });
 }
 
-/* Sponsors: watercolour DNA helix with logos printed on the ribbon */
+/* Sponsors: a guest films the stage, and each sponsor appears on the big screen and on the phone */
 
-function createHelix(canvas, logos, options) {
-  const ctx = canvas.getContext('2d');
-  const band = canvas.closest('.helix-band');
-  const toggle = band?.querySelector('[data-helix-toggle]');
-  const ref = document.querySelector(canvas.dataset.maxWidthRef);
-  const colors = { red: '235, 0, 40', ink: '17, 17, 17' };
-  const state = {
-    width: 0,
-    height: 0,
-    ratio: 1,
-    halfTurn: 0,
-    amplitude: 0,
-    firstSlot: 0,
-    slots: [],
-    queue: 0,
-    cycle: 0,
-    clock: 0,
-    last: 0,
-    frame: null,
-    visible: false,
-    paused: false,
-    cache: new Map(),
-  };
-  const period = options.holdMs + options.twistMs;
-  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-  const face = (slot, cycle) => (slot + cycle) % 2;
-
-  function nextLogo() {
-    const index = state.queue % logos.length;
-    state.queue += 1;
-    return index;
-  }
-
-  function fitted(index) {
-    const key = `${index}|${state.boxW}|${state.boxH}`;
-    if (state.cache.has(key)) return state.cache.get(key);
-
-    const source = logos[index];
-    const sw = source.naturalWidth || source.width;
-    const sh = source.naturalHeight || source.height;
-    const scale = Math.min(state.boxW / sw, state.boxH / sh);
-    const w = Math.max(1, Math.round(sw * scale * state.ratio));
-    const h = Math.max(1, Math.round(sh * scale * state.ratio));
-    const out = document.createElement('canvas');
-    out.width = w;
-    out.height = h;
-    out.getContext('2d').drawImage(source, 0, 0, w, h);
-    const entry = { canvas: out, w: w / state.ratio, h: h / state.ratio };
-    state.cache.set(key, entry);
-    return entry;
-  }
-
-  function layout() {
-    const width = Math.round(canvas.clientWidth);
-    const height = Math.round(canvas.clientHeight);
-    if (!width || !height) return false;
-    if (width === state.width && height === state.height) return true;
-
-    state.ratio = Math.min(window.devicePixelRatio || 1, 2);
-    state.width = width;
-    state.height = height;
-    canvas.width = Math.round(width * state.ratio);
-    canvas.height = Math.round(height * state.ratio);
-    ctx.setTransform(state.ratio, 0, 0, state.ratio, 0, 0);
-
-    const count = width < 640 ? 1 : width < 1000 ? 2 : width < 1500 ? 3 : 4;
-    state.halfTurn = count === 1 ? width * 0.85 : width / (count + 0.5);
-    state.amplitude = Math.min(height * 0.36, state.halfTurn * 0.38);
-    state.firstSlot = width / 2 - ((count - 1) / 2) * state.halfTurn;
-
-    let boxW = state.halfTurn * options.logoWidth;
-    if (ref?.offsetWidth) boxW = Math.min(boxW, ref.offsetWidth * 0.9);
-    state.boxW = Math.round(boxW);
-    state.boxH = Math.round(state.amplitude * 0.75);
-    state.cache.clear();
-
-    const previous = state.slots;
-    state.slots = Array.from({ length: count }, (_, i) => {
-      if (previous[i]) return { ...previous[i], x: state.firstSlot + i * state.halfTurn };
-      const faces = [0, 0];
-      faces[face(i, state.cycle)] = nextLogo();
-      faces[1 - face(i, state.cycle)] = nextLogo();
-      return { x: state.firstSlot + i * state.halfTurn, faces };
-    });
-
-    return true;
-  }
-
-  function phase() {
-    if (reducedMotion.matches) return state.cycle * Math.PI;
-    const within = state.clock - state.cycle * period;
-    const turn = within < options.holdMs ? 0 : ease((within - options.holdMs) / options.twistMs);
-    return (state.cycle + turn) * Math.PI;
-  }
-
-  function strandPoints(offset, theta) {
-    const points = [];
-    for (let x = -10; x <= state.width + 10; x += 4) {
-      const t = theta(x) + offset;
-      points.push({ x, y: state.height / 2 - state.amplitude * Math.cos(t), depth: (Math.sin(t) + 1) / 2 });
-    }
-    return points;
-  }
-
-  function drawStrand(points, color, front) {
-    const base = Math.max(5, state.amplitude * 0.085);
-    ctx.lineCap = 'round';
-
-    for (let i = 1; i < points.length; i++) {
-      const a = points[i - 1];
-      const b = points[i];
-      const depth = (a.depth + b.depth) / 2;
-      if ((depth >= 0.5) !== front) continue;
-
-      ctx.strokeStyle = `rgba(${color}, ${0.25 + depth * 0.75})`;
-      ctx.lineWidth = base * (0.45 + depth * 0.75);
-      ctx.beginPath();
-      ctx.moveTo(a.x, a.y);
-      ctx.lineTo(b.x, b.y);
-      ctx.stroke();
-    }
-  }
-
-  function drawRungs(theta) {
-    const gap = state.halfTurn / options.rungsPerHalfTurn;
-    const clear = state.boxW / 2 + 14;
-    const width = Math.max(4, Math.min(9, state.amplitude * 0.06));
-    const first = state.firstSlot - Math.ceil(state.firstSlot / gap + 1) * gap + gap / 2;
-    ctx.lineCap = 'round';
-
-    for (let x = first; x <= state.width + gap; x += gap) {
-      if (state.slots.some((slot) => Math.abs(x - slot.x) < clear)) continue;
-      const reach = state.amplitude * Math.cos(theta(x));
-      if (Math.abs(reach) < width * 2) continue;
-      const top = state.height / 2 - reach;
-      const bottom = state.height / 2 + reach;
-      const middle = state.height / 2;
-      const inset = Math.sign(reach) * width * 1.4;
-
-      ctx.lineWidth = width;
-      ctx.strokeStyle = `rgba(${colors.red}, 0.55)`;
-      ctx.beginPath();
-      ctx.moveTo(x, top + inset);
-      ctx.lineTo(x, middle - Math.sign(reach) * 2);
-      ctx.stroke();
-
-      ctx.strokeStyle = `rgba(${colors.ink}, 0.5)`;
-      ctx.beginPath();
-      ctx.moveTo(x, middle + Math.sign(reach) * 2);
-      ctx.lineTo(x, bottom - inset);
-      ctx.stroke();
-    }
-  }
-
-  function drawLogos(theta) {
-    const strip = 2;
-    state.slots.forEach((slot) => {
-      slot.faces.forEach((logoIndex, faceIndex) => {
-        const logo = fitted(logoIndex);
-        const sign = faceIndex === 0 ? 1 : -1;
-        const left = slot.x - logo.w / 2;
-
-        for (let sx = 0; sx < logo.w; sx += strip) {
-          const x = left + sx;
-          const facing = Math.cos(theta(x + strip / 2)) * sign;
-          if (facing < 0.04) continue;
-          const h = logo.h * facing;
-          ctx.globalAlpha = Math.min(1, facing * 1.4);
-          ctx.drawImage(
-            logo.canvas,
-            sx * state.ratio,
-            0,
-            Math.min(strip, logo.w - sx) * state.ratio,
-            logo.canvas.height,
-            x,
-            state.height / 2 - h / 2,
-            Math.min(strip, logo.w - sx) + 0.4,
-            h,
-          );
-        }
-        ctx.globalAlpha = 1;
-      });
-    });
-  }
-
-  function draw() {
-    const p = phase();
-    const theta = (x) => (Math.PI * (x - state.firstSlot)) / state.halfTurn + p;
-    const red = strandPoints(0, theta);
-    const ink = strandPoints(Math.PI, theta);
-
-    ctx.clearRect(0, 0, state.width, state.height);
-
-    drawStrand(red, colors.red, false);
-    drawStrand(ink, colors.ink, false);
-    drawRungs(theta);
-    drawLogos(theta);
-    drawStrand(red, colors.red, true);
-    drawStrand(ink, colors.ink, true);
-  }
-
-  function tick(time) {
-    const delta = state.last ? Math.min(time - state.last, 64) : 16;
-    state.last = time;
-    state.clock += delta;
-
-    const cycle = Math.floor(state.clock / period);
-    if (cycle !== state.cycle) {
-      state.cycle = cycle;
-      state.slots.forEach((slot, i) => {
-        slot.faces[1 - face(i, cycle)] = nextLogo();
-      });
-    }
-
-    draw();
-    state.frame = requestAnimationFrame(tick);
-  }
-
-  function play() {
-    if (state.frame || !state.visible || state.paused || reducedMotion.matches || !state.width) return;
-    state.last = 0;
-    state.frame = requestAnimationFrame(tick);
-  }
-
-  function stop() {
-    cancelAnimationFrame(state.frame);
-    state.frame = null;
-  }
-
-  function refresh() {
-    if (!layout()) return;
-    draw();
-    play();
-  }
-
-  if (toggle) {
-    toggle.hidden = reducedMotion.matches;
-    toggle.addEventListener('click', () => {
-      state.paused = !state.paused;
-      toggle.setAttribute('aria-pressed', String(state.paused));
-      toggle.querySelector('[data-icon-pause]').hidden = state.paused;
-      toggle.querySelector('[data-icon-play]').hidden = !state.paused;
-      toggle.querySelector('span').textContent = state.paused ? 'Play animation' : 'Pause animation';
-      if (state.paused) stop();
-      else play();
-    });
-  }
-
-  reducedMotion.addEventListener('change', () => {
-    if (toggle) toggle.hidden = reducedMotion.matches;
-    stop();
-    refresh();
-  });
-
-  new ResizeObserver(refresh).observe(canvas);
-  new IntersectionObserver(([entry]) => {
-    state.visible = entry.isIntersecting;
-    if (state.visible) refresh();
-    else stop();
-  }).observe(canvas);
+function quadTransform(width, height, [p0, p1, p2, p3]) {
+  const [x0, y0] = p0;
+  const [x1, y1] = p1;
+  const [x2, y2] = p2;
+  const [x3, y3] = p3;
+  const sx = x0 - x1 + x2 - x3;
+  const sy = y0 - y1 + y2 - y3;
+  const det = (x1 - x2) * (y3 - y2) - (x3 - x2) * (y1 - y2);
+  const g = (sx * (y3 - y2) - (x3 - x2) * sy) / det;
+  const h = ((x1 - x2) * sy - sx * (y1 - y2)) / det;
+  const a = x1 - x0 + g * x1;
+  const b = x3 - x0 + h * x3;
+  const d = y1 - y0 + g * y1;
+  const e = y3 - y0 + h * y3;
+  return `matrix3d(${a / width}, ${d / width}, 0, ${g / width}, ${b / height}, ${e / height}, 0, ${h / height}, 0, 0, 1, 0, ${x0}, ${y0}, 0, 1)`;
 }
 
-async function initSponsors() {
+function createSponsorStage(root, sponsors, options) {
+  const scene = root.querySelector('.sponsor-stage__scene');
+  const screens = [...root.querySelectorAll('[data-screen]')];
+  const phone = root.querySelector('[data-screen="phone"]');
+  const room = root.querySelector('[data-screen="room"]');
+  const name = root.querySelector('[data-stage-name]');
+  const toggle = root.querySelector('[data-stage-toggle]');
+  let index = 0;
+  let timer = null;
+  let visible = false;
+  let paused = false;
+
+  function fit() {
+    const { width, height } = scene.getBoundingClientRect();
+    const corners = options.phoneQuad.map(([x, y]) => [(x / 100) * width, (y / 100) * height]);
+    phone.style.transform = quadTransform(phone.offsetWidth, phone.offsetHeight, corners);
+    room.style.setProperty('--blur', `${Math.max(3, width * 0.0065)}px`);
+  }
+
+  function show(next, animate) {
+    const sponsor = sponsors[next];
+    name.textContent = `Thank you, ${sponsor.name}`;
+
+    screens.forEach((screen) => {
+      const current = screen.querySelector('.sponsor-stage__logo:not(.is-leaving)');
+      const logo = el('img', { class: 'sponsor-stage__logo', src: sponsor.logo, alt: '' });
+      if (animate) logo.classList.add('is-entering');
+      screen.append(logo);
+      if (!animate) {
+        current?.remove();
+        return;
+      }
+      logo.getBoundingClientRect();
+      logo.classList.remove('is-entering');
+      current?.classList.add('is-leaving');
+      setTimeout(() => current?.remove(), options.slideMs);
+    });
+  }
+
+  function advance() {
+    index = (index + 1) % sponsors.length;
+    show(index, true);
+  }
+
+  function update() {
+    const run = visible && !paused && !document.hidden && !reducedMotion.matches;
+    if (run && !timer) timer = setInterval(advance, options.intervalMs);
+    if (!run && timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  toggle.hidden = reducedMotion.matches;
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    toggle.setAttribute('aria-pressed', String(paused));
+    toggle.querySelector('[data-icon-pause]').hidden = paused;
+    toggle.querySelector('[data-icon-play]').hidden = !paused;
+    toggle.querySelector('span').textContent = paused ? 'Play' : 'Pause';
+    update();
+  });
+
+  new ResizeObserver(fit).observe(scene);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }).observe(root);
+  document.addEventListener('visibilitychange', update);
+  reducedMotion.addEventListener('change', () => {
+    toggle.hidden = reducedMotion.matches;
+    update();
+  });
+
+  show(index, false);
+  fit();
+}
+
+function initSponsors() {
   renderTiers();
   renderSponsorGroups();
 
-  const canvas = document.querySelector('[data-helix]');
-  if (!canvas || !SPONSORS.length) return;
-  const logos = await Promise.all(
-    SPONSORS.map(async (sponsor, index) => (await loadImage(sponsor.logo)) || placeholderLogo(sponsor.name, index)),
-  );
-  createHelix(canvas, logos, HELIX_OPTIONS);
+  const stage = document.querySelector('[data-sponsor-stage]');
+  const sponsors = SPONSORS.filter((sponsor) => sponsor.logo);
+  if (stage && sponsors.length) createSponsorStage(stage, sponsors, STAGE_OPTIONS);
 }
 
 /* Contact forms */

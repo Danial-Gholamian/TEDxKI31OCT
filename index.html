@@ -6,6 +6,7 @@
   <meta name="description" content="TEDxKI is an independently organized TEDx event at Karolinska Institutet in Solna, Stockholm.">
   <meta name="theme-color" content="#000000">
   <title>TEDxKI</title>
+  <link rel="icon" type="image/webp" href="images/favicon/favicon.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
@@ -228,7 +229,7 @@
         <div class="container page-hero__inner">
           <p class="eyebrow">Sponsors</p>
           <h1 class="page-hero__title" tabindex="-1">
-            <span class="logo-inline" data-logo-ref><span class="logo__tedx">TEDx</span><span class="logo__name">KI</span></span>
+            <span class="logo-inline"><span class="logo__tedx">TEDx</span><span class="logo__name">KI</span></span>
             is made possible by our sponsors
           </h1>
           <div class="actions">
@@ -240,14 +241,18 @@
         </div>
       </header>
 
-      <div class="helix-band">
-        <canvas class="helix" data-helix data-max-width-ref="[data-logo-ref]" aria-hidden="true"></canvas>
-        <div class="container helix-band__bar">
-          <p class="helix-band__note">Our partners, twisting past one by one</p>
-          <button class="helix-band__toggle" type="button" aria-pressed="false" data-helix-toggle>
+      <div class="sponsor-stage" data-sponsor-stage>
+        <div class="sponsor-stage__scene">
+          <img class="sponsor-stage__photo" src="images/sponsors-stage.webp" alt="A guest filming the TEDxKI stage with a phone">
+          <div class="sponsor-stage__screen sponsor-stage__screen--room" data-screen="room" aria-hidden="true"></div>
+          <div class="sponsor-stage__screen sponsor-stage__screen--phone" data-screen="phone" aria-hidden="true"></div>
+        </div>
+        <div class="container sponsor-stage__bar">
+          <p class="sponsor-stage__note" aria-live="polite" data-stage-name></p>
+          <button class="sponsor-stage__toggle" type="button" aria-pressed="false" data-stage-toggle>
             <svg class="icon" data-icon-pause><use href="#icon-pause"></use></svg>
             <svg class="icon" data-icon-play hidden><use href="#icon-play"></use></svg>
-            <span>Pause animation</span>
+            <span>Pause</span>
           </button>
         </div>
       </div>
@@ -288,10 +293,6 @@
       <section class="section section--tight">
         <div class="container contact">
           <aside class="contact__info">
-            <!-- <div class="info-block">
-              <h2 class="info-block__label">Email</h2>
-              <a class="info-block__value text-link" href="mailto:executiveteam@tedxki.com">executiveteam@tedxki.com</a>
-            </div> -->
             <div class="info-block">
               <h2 class="info-block__label">Where we are</h2>
               <p class="info-block__value">Karolinska Institutet<br>Solna, Stockholm</p>
@@ -327,11 +328,11 @@
               </div>
               <div class="field">
                 <label class="field__label" for="general-topic">Topic</label>
-                  <select class="field__input" id="general-topic" name="team">
-                    <option value="executive">General question</option>
-                    <option value="logistics">Tickets and the event day</option>
-                    <option value="marketing">Press, media and social</option>
-                  </select>
+                <select class="field__input" id="general-topic" name="team">
+                  <option value="executive">General question</option>
+                  <option value="logistics">Tickets and the event day</option>
+                  <option value="marketing">Press, media and social</option>
+                </select>
               </div>
               <div class="field">
                 <label class="field__label" for="general-message">Message</label>
