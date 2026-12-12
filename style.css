@@ -1359,17 +1359,14 @@ h1:focus {
 
 .sponsor-stage__screen {
   position: absolute;
-  overflow: hidden;
-  mix-blend-mode: multiply;
 }
 
 .sponsor-stage__screen--room {
-  top: -12%;
+  top: -16%;
   left: 34%;
   width: 34%;
   height: 34%;
-  filter: blur(var(--blur, 8px));
-  opacity: 0.9;
+  opacity: 0.85;
 }
 
 .sponsor-stage__screen--phone {
@@ -1388,23 +1385,14 @@ h1:focus {
   max-width: 72%;
   max-height: 58%;
   object-fit: contain;
-  transition:
-    transform 0.9s cubic-bezier(0.76, 0, 0.24, 1),
-    opacity 0.9s ease;
+}
+
+.sponsor-stage__screen--room .sponsor-stage__logo {
+  filter: blur(var(--blur, 8px));
 }
 
 .sponsor-stage__screen--phone .sponsor-stage__logo {
   filter: blur(0.4px) saturate(0.9);
-}
-
-.sponsor-stage__logo.is-entering {
-  transform: translateX(70%);
-  opacity: 0;
-}
-
-.sponsor-stage__logo.is-leaving {
-  transform: translateX(-70%);
-  opacity: 0;
 }
 
 .sponsor-stage__bar {

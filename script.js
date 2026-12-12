@@ -1105,21 +1105,22 @@ function createSponsorStage(root, sponsors, options) {
 
   function show(next, animate) {
     const sponsor = sponsors[next];
+    const timing = { duration: options.slideMs, easing: 'cubic-bezier(0.76, 0, 0.24, 1)' };
     name.textContent = `Thank you, ${sponsor.name}`;
 
     screens.forEach((screen) => {
       const current = screen.querySelector('.sponsor-stage__logo:not(.is-leaving)');
       const logo = el('img', { class: 'sponsor-stage__logo', src: sponsor.logo, alt: '' });
-      if (animate) logo.classList.add('is-entering');
       screen.append(logo);
+      if (!current) return;
       if (!animate) {
-        current?.remove();
+        current.remove();
         return;
       }
-      logo.getBoundingClientRect();
-      logo.classList.remove('is-entering');
-      current?.classList.add('is-leaving');
-      setTimeout(() => current?.remove(), options.slideMs);
+      current.classList.add('is-leaving');
+      logo.animate([{ transform: 'translateX(18%)', opacity: 0 }, { transform: 'none', opacity: 1 }], timing);
+      current.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateX(-18%)', opacity: 0 }], { ...timing, fill: 'forwards' })
+        .onfinish = () => current.remove();
     });
   }
 
@@ -1141,8 +1142,8 @@ function createSponsorStage(root, sponsors, options) {
   toggle.addEventListener('click', () => {
     paused = !paused;
     toggle.setAttribute('aria-pressed', String(paused));
-    toggle.querySelector('[data-icon-pause]').hidden = paused;
-    toggle.querySelector('[data-icon-play]').hidden = !paused;
+    toggle.querySelector('[data-icon-pause]').toggleAttribute('hidden', paused); // svg has no .hidden property
+    toggle.querySelector('[data-icon-play]').toggleAttribute('hidden', !paused);
     toggle.querySelector('span').textContent = paused ? 'Play' : 'Pause';
     update();
   });
@@ -1158,6 +1159,9 @@ function createSponsorStage(root, sponsors, options) {
     update();
   });
 
+  sponsors.forEach((sponsor) => {
+    new Image().src = sponsor.logo;
+  });
   show(index, false);
   fit();
 }
