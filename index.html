@@ -61,30 +61,30 @@
 
     <!-- HOME -->
     <section class="page" data-page="home" data-title="TEDxKI">
-      <section class="hero" data-scene>
-        <div class="hero__pin" data-scene-pin>
-          <div class="hero__art" role="img" aria-label="Watercolour of a speaker on the red circle at TEDxKI, with the audience in front" data-scene-art>
-            <div class="hero__frame">
-              <img class="hero__image" src="images/hero-lines.jpg" alt="">
-              <img class="hero__image hero__image--color" src="images/hero-color.jpg" alt="">
+      <section class="hero">
+        <div class="intro" data-intro>
+          <div class="intro__pin" data-intro-pin>
+            <div class="container intro__stage">
+              <h1 class="intro__brand" tabindex="-1">
+                <span class="logo__tedx">TEDx</span><span class="logo__name">KI</span>
+              </h1>
+              <p class="intro__tagline" data-intro-words>Ideas change everything.</p>
+              <div class="intro__actions" data-intro-actions>
+                <a class="btn btn--primary" href="#events">
+                  Explore events
+                  <svg class="icon"><use href="#icon-arrow"></use></svg>
+                </a>
+                <a class="btn btn--ghost" href="#contact">Get involved</a>
+              </div>
             </div>
+            <p class="intro__cue" aria-hidden="true">Scroll</p>
           </div>
+        </div>
 
-          <div class="container hero__head">
-            <h1 class="hero__brand" tabindex="-1">
-              <span class="logo__tedx">TEDx</span><span class="logo__name">KI</span>
-            </h1>
-            <p class="hero__tagline" data-scene-words>Ideas change everything.</p>
-            <div class="hero__actions" data-scene-actions>
-              <a class="btn btn--primary" href="#events">
-                Explore events
-                <svg class="icon"><use href="#icon-arrow"></use></svg>
-              </a>
-              <a class="btn btn--ghost" href="#contact">Get involved</a>
-            </div>
+        <div class="container">
+          <div class="hero__mosaic">
+            <div class="mosaic" role="group" aria-label="Photos from TEDxKI events" data-mosaic></div>
           </div>
-
-          <p class="hero__cue" aria-hidden="true">Scroll</p>
         </div>
       </section>
 
@@ -141,7 +141,7 @@
       <section class="section">
         <div class="container feature">
           <div class="feature__media">
-            <img src="images/hero-color.jpg" alt="Watercolour of a TEDxKI talk" loading="lazy">
+            <img src="images/hero/tedxki-letters.webp" alt="The TEDxKI letters on stage" loading="lazy">
           </div>
           <div class="feature__body">
             <p class="eyebrow">Latest event · 18 April 2026</p>
@@ -213,8 +213,8 @@
           <h2 class="section__title">Want to join the team?</h2>
           <p class="section__text">We look for volunteers in every group before each edition.</p>
           <div class="actions actions--center">
-            <a class="btn btn--light" href="#contact">
-              Get in touch
+            <a class="btn btn--light" href="#team" data-volunteer>
+              Become a volunteer
               <svg class="icon"><use href="#icon-arrow"></use></svg>
             </a>
           </div>
@@ -224,14 +224,14 @@
 
     <!-- SPONSORS -->
     <section class="page" data-page="sponsors" data-title="Sponsors · TEDxKI" hidden>
-      <header class="page-hero page-hero--center">
+      <header class="page-hero">
         <div class="container page-hero__inner">
           <p class="eyebrow">Sponsors</p>
           <h1 class="page-hero__title" tabindex="-1">
             <span class="logo-inline" data-logo-ref><span class="logo__tedx">TEDx</span><span class="logo__name">KI</span></span>
             is made possible by our sponsors
           </h1>
-          <div class="actions actions--center">
+          <div class="actions">
             <a class="btn btn--primary" href="#become-a-sponsor">
               Talk to the sponsor team
               <svg class="icon"><use href="#icon-arrow"></use></svg>
@@ -281,17 +281,17 @@
         <div class="container page-hero__inner">
           <p class="eyebrow">Contact</p>
           <h1 class="page-hero__title" tabindex="-1">Let's talk</h1>
-          <p class="page-hero__text">Questions about tickets, speaking or volunteering, or interested in sponsoring the next edition? Send us a message and the executive team will get back to you.</p>
+          <p class="page-hero__text">Questions about tickets or the event, an idea worth sharing on our stage, or interested in sponsoring the next edition? Pick a form and the right team will get back to you.</p>
         </div>
       </header>
 
       <section class="section section--tight">
         <div class="container contact">
           <aside class="contact__info">
-            <div class="info-block">
+            <!-- <div class="info-block">
               <h2 class="info-block__label">Email</h2>
               <a class="info-block__value text-link" href="mailto:executiveteam@tedxki.com">executiveteam@tedxki.com</a>
-            </div>
+            </div> -->
             <div class="info-block">
               <h2 class="info-block__label">Where we are</h2>
               <p class="info-block__value">Karolinska Institutet<br>Solna, Stockholm</p>
@@ -310,6 +310,7 @@
           <div class="form-card">
             <div class="form-tabs" role="tablist" aria-label="What is your message about?">
               <button class="form-tab" type="button" role="tab" id="tab-general" aria-controls="form-general" aria-selected="true" data-form-tab="general">Contact us</button>
+              <button class="form-tab" type="button" role="tab" id="tab-speaker" aria-controls="form-speaker" aria-selected="false" data-form-tab="speaker" tabindex="-1">Apply to speak</button>
               <button class="form-tab" type="button" role="tab" id="tab-sponsor" aria-controls="form-sponsor" aria-selected="false" data-form-tab="sponsor" tabindex="-1">Become a sponsor</button>
             </div>
 
@@ -326,14 +327,11 @@
               </div>
               <div class="field">
                 <label class="field__label" for="general-topic">Topic</label>
-                <select class="field__input" id="general-topic" name="team">
-                  <option value="executive">General question</option>
-                  <option value="logistics">Tickets and the event day</option>
-                  <option value="speaker">Speaking or performing</option>
-                  <option value="marketing">Press, media and social</option>
-                  <option value="logistics">Volunteering</option>
-                  <option value="finance">Finance and partnerships</option>
-                </select>
+                  <select class="field__input" id="general-topic" name="team">
+                    <option value="executive">General question</option>
+                    <option value="logistics">Tickets and the event day</option>
+                    <option value="marketing">Press, media and social</option>
+                  </select>
               </div>
               <div class="field">
                 <label class="field__label" for="general-message">Message</label>
@@ -346,18 +344,84 @@
                   <svg class="icon"><use href="#icon-clip"></use></svg>
                   <span><strong>Choose files</strong> or drop them here</span>
                 </label>
-                <p class="field__hint" id="general-files-hint" data-upload-hint>A CV, portfolio or images. PDF, JPG or PNG, up to 3 files and 5 MB each.</p>
+                <p class="field__hint" id="general-files-hint" data-upload-hint>A document or images. PDF, JPG or PNG, up to 3 files and 5 MB each.</p>
                 <ul class="upload__list" data-upload-list></ul>
               </div>
               <label class="check">
                 <input type="checkbox" name="consent" required>
-                <span>I agree that TEDxKI keeps my details and files to answer this message. We delete CVs once recruitment is over.</span>
+                <span>I agree that TEDxKI keeps my details and files to answer this message.</span>
               </label>
               <div class="form__captcha" data-turnstile></div>
               <input class="form__trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
               <p class="form__status" role="status" data-form-status hidden></p>
               <button class="btn btn--primary form__submit" type="submit">
                 Send message
+                <svg class="icon"><use href="#icon-arrow"></use></svg>
+              </button>
+            </form>
+
+            <form class="form" id="form-speaker" role="tabpanel" aria-labelledby="tab-speaker" data-form="speaker" data-subject="Speaker application" novalidate hidden>
+              <input type="hidden" name="team" value="speaker">
+              <p class="form__intro">Have an idea worth sharing? Tell us about it. The speaker team reads every application and gets back to you.</p>
+              <div class="form__row">
+                <div class="field">
+                  <label class="field__label" for="speaker-name">Name</label>
+                  <input class="field__input" id="speaker-name" name="name" type="text" autocomplete="name" required>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="speaker-email">Email</label>
+                  <input class="field__input" id="speaker-email" name="email" type="email" autocomplete="email" required>
+                </div>
+              </div>
+              <div class="form__row">
+                <div class="field">
+                  <label class="field__label" for="speaker-phone">Phone <span class="field__optional">(optional)</span></label>
+                  <input class="field__input" id="speaker-phone" name="phone" type="tel" autocomplete="tel">
+                </div>
+                <div class="field">
+                  <label class="field__label" for="speaker-link">LinkedIn or website <span class="field__optional">(optional)</span></label>
+                  <input class="field__input" id="speaker-link" name="link" type="url" placeholder="https://">
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="speaker-role">What you do</label>
+                <input class="field__input" id="speaker-role" name="role" type="text" placeholder="For example: PhD student in neuroscience at KI" required>
+              </div>
+              <div class="field">
+                <label class="field__label" for="speaker-title">Working title of your talk</label>
+                <input class="field__input" id="speaker-title" name="talk_title" type="text" required>
+              </div>
+              <div class="field">
+                <label class="field__label" for="speaker-idea">Your idea in a few sentences</label>
+                <textarea class="field__input field__input--area" id="speaker-idea" name="message" rows="5" required></textarea>
+              </div>
+              <div class="field">
+                <label class="field__label" for="speaker-why">Why this idea, and why you?</label>
+                <textarea class="field__input field__input--area" id="speaker-why" name="why" rows="4" required></textarea>
+              </div>
+              <div class="field">
+                <label class="field__label" for="speaker-video">A video of you speaking <span class="field__optional">(optional)</span></label>
+                <input class="field__input" id="speaker-video" name="video" type="url" placeholder="https://">
+              </div>
+              <div class="field">
+                <span class="field__label" id="speaker-files-label">Attachments <span class="field__optional">(optional)</span></span>
+                <label class="upload" data-upload>
+                  <input class="upload__input" type="file" multiple accept=".pdf,.jpg,.jpeg,.png" aria-labelledby="speaker-files-label" aria-describedby="speaker-files-hint">
+                  <svg class="icon"><use href="#icon-clip"></use></svg>
+                  <span><strong>Choose files</strong> or drop them here</span>
+                </label>
+                <p class="field__hint" id="speaker-files-hint" data-upload-hint>Your CV or a photo. PDF, JPG or PNG, up to 3 files and 5 MB each.</p>
+                <ul class="upload__list" data-upload-list></ul>
+              </div>
+              <label class="check">
+                <input type="checkbox" name="consent" required>
+                <span>I agree that TEDxKI keeps my details and files to review my application. We delete them once the speaker selection is over.</span>
+              </label>
+              <div class="form__captcha" data-turnstile></div>
+              <input class="form__trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <p class="form__status" role="status" data-form-status hidden></p>
+              <button class="btn btn--primary form__submit" type="submit">
+                Send application
                 <svg class="icon"><use href="#icon-arrow"></use></svg>
               </button>
             </form>
@@ -425,6 +489,21 @@
     </section>
   </main>
 
+  <dialog class="dialog" id="volunteer-dialog" aria-labelledby="volunteer-title">
+    <form method="dialog" class="dialog__close-form">
+      <button class="dialog__close" type="submit" aria-label="Close"><svg class="icon"><use href="#icon-close"></use></svg></button>
+    </form>
+    <p class="eyebrow">Volunteer</p>
+    <h2 class="dialog__title" id="volunteer-title">Applications open soon</h2>
+    <p class="dialog__text" data-volunteer-text></p>
+    <div class="actions">
+      <a class="btn btn--primary" href="https://www.instagram.com/tedxki/" target="_blank" rel="noopener">
+        Follow us on Instagram
+        <svg class="icon"><use href="#icon-arrow"></use></svg>
+      </a>
+    </div>
+  </dialog>
+
   <footer class="footer">
     <div class="container footer__grid">
       <div class="footer__brand">
@@ -453,8 +532,8 @@
       <nav class="footer__column" aria-label="Get involved">
         <h3 class="footer__title">Get involved</h3>
         <ul class="footer__list">
-          <li><a class="footer__link" href="#contact">Volunteer</a></li>
-          <li><a class="footer__link" href="#contact">Suggest a speaker</a></li>
+          <li><a class="footer__link" href="#team" data-volunteer>Volunteer</a></li>
+          <li><a class="footer__link" href="#apply-to-speak">Apply to speak</a></li>
           <li><a class="footer__link" href="#become-a-sponsor">Become a sponsor</a></li>
         </ul>
       </nav>

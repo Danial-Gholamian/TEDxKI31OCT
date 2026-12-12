@@ -31,7 +31,6 @@ const EVENTS = [
     performers: [
       { name: "Johan Ståhl", caption: "Swedish Illusionist", photo: "https://images.ctfassets.net/4fo2kk5ozptr/7dNT2z7rx9QJAi2Ir4JC9i/00831394e87912ac3ace90f5037d01fc/2.jpg?fm=webp&q=80&w=600", video: "", linkedin: "" },
       { name: "Gravity Dance Studio", caption: "Dance Group", photo: "https://images.ctfassets.net/4fo2kk5ozptr/5DMkixj3nm0EFrh3oravsB/1c31d39b3e8eadeede9d3faa684e9be7/4.jpg?fm=webp&q=80&w=600", video: "", linkedin: "" },
-      { name: "Cosmos & the Spacetime Experience", caption: "Anton Landefjord, Ivar Selling & Arvid Barnö", photo: "https://images.ctfassets.net/4fo2kk5ozptr/peah77MkhD2QrtyelzDO4/5a5a71515ae1ded5bf36a94fe7e4a237/cosmo_cropped.JPEG?fm=webp&q=80&w=600", video: "IcwWtwJEoa8", linkedin: "" },
     ],
   },
   {
@@ -397,8 +396,8 @@ const SPONSOR_YEARS = [
       { name: 'Hemköp', logo: 'images/sponsors/hemkop.png', url: 'https://www.hemkop.se' },
       { name: 'Vitamin Well', logo: 'images/sponsors/vitamin-well.png', url: 'https://www.vitaminwell.com' },
       { name: "Nick's", logo: 'images/sponsors/nicks.png', url: 'https://nicks.com' },
-      { name: 'Dig', logo: 'images/sponsors/dig.png', url: 'https://digsnacks.com/' },
-      { name: 'Pureness', logo: 'images/sponsors/pureness.png', url: 'https://www.pureness.se/' },
+      { name: 'Dig', logo: 'images/sponsors/dig.png', url: '' },
+      { name: 'Pureness', logo: 'images/sponsors/pureness.png', url: '' },
       { name: 'The Humble Co.', logo: 'images/sponsors/the-humble-co.png', url: 'https://www.thehumble.co' },
     ],
   },
@@ -407,22 +406,41 @@ const SPONSOR_YEARS = [
 const SPONSORS = SPONSOR_YEARS[0].sponsors;
 
 const PAGES = ['home', 'events', 'team', 'sponsors', 'contact'];
-const PAGE_ALIASES = { 'become-a-sponsor': { page: 'contact', tab: 'sponsor' } };
+const PAGE_ALIASES = {
+  'become-a-sponsor': { page: 'contact', tab: 'sponsor' },
+  'apply-to-speak': { page: 'contact', tab: 'speaker' },
+};
+
+const VOLUNTEERING = {
+  formUrl: '',
+  soonText: 'Applications for volunteers for the 2027 event will open soon. Follow us to hear the moment they do.',
+};
 const DESKTOP_QUERY = '(min-width: 860px)';
 
-const HERO_FRAMES = [
-  { lines: 'images/hero-lines.jpg', color: 'images/hero-color.jpg' },
+const HERO_PHOTOS = [
+  { src: 'images/hero/speaker-blue.webp', alt: 'A speaker on the red circle in front of the TEDxKI letters', focus: '58% 50%' },
+  { src: 'images/hero/fan-dance.webp', alt: 'Dancers with orange fans performing on stage', focus: '55% 40%' },
+  { src: 'images/hero/tedxki-letters.webp', alt: 'The TEDxKI letters on stage', focus: '55% 50%' },
+  { src: 'images/hero/solo-dance.webp', alt: 'A solo dancer with a fan under purple light', focus: '62% 50%' },
+  { src: 'images/hero/camilla-hamid.webp', alt: 'Camilla Hamid giving her talk to a full audience', focus: '50% 50%' },
+  { src: 'images/hero/letter-tree.webp', alt: 'Guests at the Untold Letter Tree during the break', focus: '55% 50%' },
+  { src: 'images/hero/lights-out-audience.webp', alt: 'The audience waiting for Lights Out to begin', focus: '65% 50%' },
+  { src: 'images/hero/foyer.webp', alt: 'Guests mingling in the sunlit foyer', focus: '40% 50%' },
+  { src: 'images/hero/phone-stage.webp', alt: 'A guest filming the hosts on stage with a phone', focus: '62% 50%' },
+  { src: 'images/hero/lights-out-stage.webp', alt: 'The Lights Out stage set for a performance', focus: '55% 50%' },
 ];
 
-const SCENE_OPTIONS = {
-  storageKey: 'tedxki-hero-played',
-  colorStart: 0.03,
-  colorEnd: 0.8,
-  framesEnd: 0.85,
-  blend: 0.35,
-  wordsStart: 0.3,
-  wordStep: 0.08,
-  actionsAt: 0.82,
+const INTRO_OPTIONS = {
+  storageKey: 'tedxki-intro-played',
+  words: [0.08, 0.4],
+  header: [0.5, 0.72],
+  actions: [0.6, 0.85],
+};
+
+const MOSAIC_OPTIONS = {
+  tiles: 8,
+  intervalMs: 2800,
+  revealMs: 1100,
 };
 
 const HELIX_OPTIONS = {
@@ -597,44 +615,73 @@ function initRouter() {
 
 /* Home: scroll scene */
 
-function splitWords(element, options) {
-  const words = element.textContent.trim().split(/\s+/);
-  element.textContent = '';
+/* Home hero: photo mosaic that swaps one picture at a time */
 
-  words.forEach((word, index) => {
-    const span = el('span', { class: 'hero__word', text: word });
-    span.style.setProperty('--at', (options.wordsStart + index * options.wordStep).toFixed(3));
-    element.append(span, ' ');
+function mosaicImage(photo, eager) {
+  return el('img', {
+    class: 'mosaic__img',
+    src: photo.src,
+    alt: photo.alt,
+    loading: eager ? 'eager' : 'lazy',
+    decoding: 'async',
+    style: `object-position: ${photo.focus}`,
   });
 }
 
-function buildFrames(art, frames) {
-  const layers = frames.map((frame, index) => {
-    const layer = el(
-      'div',
-      { class: 'hero__frame' },
-      el('img', { class: 'hero__image', src: frame.lines, alt: '', decoding: 'async' }),
-      el('img', { class: 'hero__image hero__image--color', src: frame.color, alt: '', decoding: 'async' }),
-    );
-    layer.style.opacity = index === 0 ? '1' : '0';
-    return layer;
-  });
-  art.replaceChildren(...layers);
-  return layers;
+function createMosaic(root, photos, options) {
+  const shown = photos.slice(0, options.tiles);
+  const pool = photos.slice(options.tiles);
+  const tiles = shown.map((photo, index) => el('div', { class: 'mosaic__tile' }, mosaicImage(photo, index < 2)));
+  const edges = ['inset(100% 0 0 0)', 'inset(0 100% 0 0)', 'inset(0 0 100% 0)', 'inset(0 0 0 100%)'];
+  const pick = (list) => list[Math.floor(Math.random() * list.length)];
+  let last = -1;
+  let timer = null;
+  let visible = false;
+
+  root.replaceChildren(...tiles);
+
+  async function swap() {
+    if (!pool.length) return;
+    let index = Math.floor(Math.random() * tiles.length);
+    if (index === last) index = (index + 1) % tiles.length;
+    last = index;
+
+    const incoming = pool.shift();
+    const image = mosaicImage(incoming, true);
+    await image.decode().catch(() => {});
+
+    const tile = tiles[index];
+    const current = tile.lastElementChild;
+    image.classList.add('is-entering');
+    image.style.setProperty('--from', pick(edges));
+    tile.append(image);
+    image.getBoundingClientRect();
+    image.classList.remove('is-entering');
+    current.classList.add('is-leaving');
+    setTimeout(() => current.remove(), options.revealMs);
+
+    pool.push(shown[index]);
+    shown[index] = incoming;
+  }
+
+  function update() {
+    const run = visible && !document.hidden && !reducedMotion.matches;
+    if (run && !timer) timer = setInterval(swap, options.intervalMs);
+    if (!run && timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }).observe(root);
+  document.addEventListener('visibilitychange', update);
+  reducedMotion.addEventListener('change', update);
 }
 
-function showFrame(layers, position, blend) {
-  const index = Math.min(Math.floor(position), layers.length - 1);
-  const within = position - index;
-  const fade = Math.min(Math.max((within - (1 - blend)) / blend, 0), 1);
-
-  layers.forEach((layer, i) => {
-    let opacity = 0;
-    if (i === index) opacity = 1;
-    else if (i === index + 1) opacity = fade;
-    layer.style.opacity = String(opacity);
-  });
-}
+/* Home hero: scroll intro that plays once per visit */
 
 function readFlag(key) {
   try {
@@ -648,77 +695,76 @@ function writeFlag(key) {
   try {
     sessionStorage.setItem(key, '1');
   } catch (error) {
-    // Storage can be blocked; the animation then simply replays.
+    // Storage can be blocked; the intro then simply plays again.
   }
 }
 
-function createScene(root, options) {
-  const pin = root.querySelector('[data-scene-pin]');
-  const art = root.querySelector('[data-scene-art]');
-  const layers = HERO_FRAMES.length ? buildFrames(art, HERO_FRAMES) : [];
-  const words = root.querySelector('[data-scene-words]');
-  const actions = root.querySelector('[data-scene-actions]');
-  const clamp = (value) => Math.min(Math.max(value, 0), 1);
+function createIntro(root, options) {
+  const pin = root.querySelector('[data-intro-pin]');
+  const words = root.querySelector('[data-intro-words]');
+  const actions = root.querySelector('[data-intro-actions]');
+  const range = ([from, to], value) => Math.min(Math.max((value - from) / (to - from), 0), 1);
+  let played = readFlag(options.storageKey);
+  let onHome = true;
   let frame = null;
-  let seen = readFlag(options.storageKey);
+
+  const parts = words.textContent.trim().split(/\s+/);
+  words.replaceChildren(...parts.map((word, index) => {
+    const span = el('span', { class: 'intro__word', text: word });
+    span.style.setProperty('--at', (index / parts.length).toFixed(3));
+    return [span, index < parts.length - 1 ? ' ' : ''];
+  }).flat());
 
   function progress() {
     if (reducedMotion.matches || root.classList.contains('is-played')) return 1;
     const distance = root.offsetHeight - pin.offsetHeight;
     if (distance <= 0) return 1;
     const top = parseFloat(getComputedStyle(pin).top) || 0;
-    return clamp((top - root.getBoundingClientRect().top) / distance);
+    return Math.min(Math.max((top - root.getBoundingClientRect().top) / distance, 0), 1);
   }
 
   function update() {
     frame = null;
     const value = progress();
-    const color = clamp((value - options.colorStart) / (options.colorEnd - options.colorStart));
-    const eased = color < 0.5 ? 2 * color * color : 1 - Math.pow(-2 * color + 2, 2) / 2;
-    const visible = value >= options.actionsAt;
+    const shown = range(options.actions, value);
+    root.style.setProperty('--p', value.toFixed(4));
+    root.style.setProperty('--words', range(options.words, value).toFixed(4));
+    root.style.setProperty('--actions', shown.toFixed(4));
+    document.documentElement.style.setProperty('--header-shown', onHome ? range(options.header, value).toFixed(4) : 1);
+    actions.inert = shown < 0.5;
 
-    root.style.setProperty('--progress', value.toFixed(4));
-    root.style.setProperty('--spread', eased.toFixed(4));
-    if (layers.length > 1) {
-      const frames = clamp(value / options.framesEnd) * (layers.length - 1);
-      showFrame(layers, frames, options.blend);
-    }
-    actions.classList.toggle('is-visible', visible);
-    actions.inert = !visible;
-
-    if (value >= 1 && !seen) {
-      seen = true;
+    if (value >= 1 && !played) {
+      played = true;
       writeFlag(options.storageKey);
     }
-  }
-
-  // Once the animation has played, show the finished picture on every later visit to Home.
-  function settle() {
-    if (!seen || root.classList.contains('is-played')) return;
-    root.classList.add('is-played');
-    requestUpdate();
   }
 
   function requestUpdate() {
     if (!frame) frame = requestAnimationFrame(update);
   }
 
-  splitWords(words, options);
-  root.classList.add('is-live');
+  root.classList.toggle('is-played', played);
+  root.classList.toggle('is-still', reducedMotion.matches);
+
   window.addEventListener('scroll', requestUpdate, { passive: true });
   window.addEventListener('resize', requestUpdate);
-  document.addEventListener('pagechange', (event) => {
-    if (event.detail.page === 'home') settle();
+  reducedMotion.addEventListener('change', () => {
+    root.classList.toggle('is-still', reducedMotion.matches);
     requestUpdate();
   });
-  reducedMotion.addEventListener('change', requestUpdate);
-  if (seen) root.classList.add('is-played');
+  document.addEventListener('pagechange', (event) => {
+    onHome = event.detail.page === 'home';
+    if (onHome && played) root.classList.add('is-played');
+    update();
+  });
   update();
 }
 
-function initScene() {
-  const scene = document.querySelector('[data-scene]');
-  if (scene) createScene(scene, SCENE_OPTIONS);
+function initHero() {
+  const intro = document.querySelector('[data-intro]');
+  const mosaic = document.querySelector('[data-mosaic]');
+  if (intro) createIntro(intro, INTRO_OPTIONS);
+  if (mosaic) createMosaic(mosaic, HERO_PHOTOS, MOSAIC_OPTIONS);
 }
 
 /* Year tabs (Events and Team) */
@@ -1037,7 +1083,7 @@ function createHelix(canvas, logos, options) {
   const band = canvas.closest('.helix-band');
   const toggle = band?.querySelector('[data-helix-toggle]');
   const ref = document.querySelector(canvas.dataset.maxWidthRef);
-  const colors = { red: '200, 16, 46', ink: '38, 38, 40' };
+  const colors = { red: '235, 0, 40', ink: '17, 17, 17' };
   const state = {
     width: 0,
     height: 0,
@@ -1053,7 +1099,6 @@ function createHelix(canvas, logos, options) {
     frame: null,
     visible: false,
     paused: false,
-    splashes: [],
     cache: new Map(),
   };
   const period = options.holdMs + options.twistMs;
@@ -1118,17 +1163,6 @@ function createHelix(canvas, logos, options) {
       return { x: state.firstSlot + i * state.halfTurn, faces };
     });
 
-    const random = (() => {
-      let seed = 11;
-      return () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    })();
-    state.splashes = Array.from({ length: Math.round(width / 28) }, () => ({
-      x: random() * width,
-      y: height / 2 + (random() - 0.5) * state.amplitude * 2.9,
-      r: 1 + random() * random() * 6,
-      color: random() < 0.55 ? colors.red : colors.ink,
-      alpha: 0.25 + random() * 0.5,
-    }));
     return true;
   }
 
@@ -1158,26 +1192,12 @@ function createHelix(canvas, logos, options) {
       const depth = (a.depth + b.depth) / 2;
       if ((depth >= 0.5) !== front) continue;
 
-      const width = base * (0.45 + depth * 0.75);
-      ctx.strokeStyle = `rgba(${color}, ${0.1 + depth * 0.14})`;
-      ctx.lineWidth = width * 2.1;
+      ctx.strokeStyle = `rgba(${color}, ${0.25 + depth * 0.75})`;
+      ctx.lineWidth = base * (0.45 + depth * 0.75);
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       ctx.lineTo(b.x, b.y);
       ctx.stroke();
-
-      ctx.strokeStyle = `rgba(${color}, ${0.3 + depth * 0.55})`;
-      ctx.lineWidth = width;
-      ctx.stroke();
-
-      if (front) {
-        ctx.strokeStyle = `rgba(20, 20, 20, ${0.35 * depth})`;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y - width / 2);
-        ctx.lineTo(b.x, b.y - width / 2);
-        ctx.stroke();
-      }
     }
   }
 
@@ -1250,13 +1270,6 @@ function createHelix(canvas, logos, options) {
     const ink = strandPoints(Math.PI, theta);
 
     ctx.clearRect(0, 0, state.width, state.height);
-
-    state.splashes.forEach((dot) => {
-      ctx.fillStyle = `rgba(${dot.color}, ${dot.alpha})`;
-      ctx.beginPath();
-      ctx.arc(dot.x, dot.y, dot.r, 0, Math.PI * 2);
-      ctx.fill();
-    });
 
     drawStrand(red, colors.red, false);
     drawStrand(ink, colors.ink, false);
@@ -1522,6 +1535,29 @@ async function submitForm(event, form) {
 
 /* Counters and footer */
 
+function initVolunteering() {
+  const dialog = document.querySelector('#volunteer-dialog');
+  const links = document.querySelectorAll('[data-volunteer]');
+  dialog.querySelector('[data-volunteer-text]').textContent = VOLUNTEERING.soonText;
+
+  links.forEach((link) => {
+    if (VOLUNTEERING.formUrl) {
+      link.href = VOLUNTEERING.formUrl;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      return;
+    }
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      dialog.showModal();
+    });
+  });
+
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+}
+
 function initCounters() {
   const counters = document.querySelectorAll('[data-count]');
   if (!counters.length || reducedMotion.matches) return;
@@ -1560,7 +1596,8 @@ function setCurrentYear() {
 initHeader();
 initNavigation();
 initForms();
-initScene();
+initVolunteering();
+initHero();
 initEvents();
 initTeam();
 initCounters();
