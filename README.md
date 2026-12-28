@@ -48,8 +48,8 @@ Static site (`index.html`, `style.css`, `script.js`) for GitHub Pages. Everythin
 8. Footer
    - [x] Dark footer with the TEDx note, links (TEDxKI / Get involved / Contact) and round social icons
    - [x] New newsletter title instead of "Stay in the loop": **"Hear it first."**
-   - [x] Newsletter sign-up form works: each sign-up arrives as an email to the executive inbox
-   - [ ] A real mailing list to send newsletters from (later, see "Newsletter, next step")
+   - [x] Newsletter sign-up with email confirmation (double opt-in); confirmed subscribers go to a Resend list
+   - [ ] One-time setup in Resend and Cloudflare (see "Newsletter")
 
 ## Events page
 
@@ -101,17 +101,23 @@ Static site (`index.html`, `style.css`, `script.js`) for GitHub Pages. Everythin
 | Next event date / countdown | `index.html` (`data-countdown="2027-04-17"` and the facts) and the 2027 entry in `EVENTS` in `script.js` |
 | Volunteer form link | `script.js`, `VOLUNTEERING.formUrl`; when it is set, all volunteer buttons go to the form |
 | Partners | `script.js`, `SPONSOR_YEARS`; logos in `images/sponsors/` |
-| Newsletter inbox | `script.js`, `NEWSLETTER.team` |
+| Newsletter / contact form Worker | `worker/worker.js` (copy of the Cloudflare Worker; paste it into Cloudflare after changing it) |
 | After every change | bump `?v=2026-12-28` on the CSS and JS links in `index.html` so browsers load the new files |
 
-## Newsletter, next step (later)
+## Newsletter
 
-Right now a sign-up sends an email ("Newsletter signup from …") to the executive inbox through the same Cloudflare Worker as the contact forms. Nothing in Cloudflare needed to change.
+Sign-ups use double opt-in: the form sends the address to the Cloudflare Worker (`worker/worker.js`), the Worker emails a "Confirm my subscription" link, and only after the person clicks **Confirm subscription** on that page are they added to the Resend list. Unconfirmed addresses are never stored.
 
-To get a real list we can send newsletters from:
+**One-time setup** (Cloudflare and Resend, whoever has the logins):
 
-- **Resend** (we already use it for the forms): keep the addresses in a Resend audience and send newsletters from there. Needs a small change to the Worker.
-- **Daniel's tool from last year**, if it still exists: connect the form to it instead.
+1. Resend > Audience: create a segment, e.g. "TEDxKI newsletter", and copy its ID.
+2. Resend > API keys: the key the Worker uses must have **Full access** (a "Sending access" key cannot add contacts). Make a new one if needed and update `RESEND_API_KEY`.
+3. Cloudflare > Workers > tedxki-forms > Settings > Variables and Secrets: add `RESEND_SEGMENT_ID` (the ID from step 1) and the secret `NEWSLETTER_SECRET` (any long random text, e.g. from a password generator; never change it, or open confirmation links stop working).
+4. Paste `worker/worker.js` into the Worker editor and deploy, **before** pushing the website.
+5. Test: sign up with your own address, confirm, and check you appear in the segment.
+6. Old sign-ups that arrived as "Newsletter signup from …" emails: put them in a CSV and import them into the segment (Resend > Audience > Import).
+
+**Sending a newsletter:** Resend > Broadcasts, pick the segment. **Always add the "Unsubscribe Footer" block** (or a link to `{{{RESEND_UNSUBSCRIBE_URL}}}`) before sending: Resend does not add it by itself. With it, each reader gets their own unsubscribe link; Resend shows the unsubscribe page and stops sending to them. Without it there is no way to unsubscribe, which is not allowed for newsletters.
 
 ## Later
 

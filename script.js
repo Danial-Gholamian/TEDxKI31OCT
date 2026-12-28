@@ -505,11 +505,6 @@ const COUNTER_OPTIONS = {
   threshold: 0.5,
 };
 
-const NEWSLETTER = {
-  // Sign-ups are emailed to this team through the form Worker (marketing falls back to the executive inbox).
-  team: 'marketing',
-};
-
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -1619,12 +1614,7 @@ function initNewsletter() {
     if (token) body.set('cf-turnstile-response', token);
     const email = input.value.trim();
     body.set('email', email);
-    body.set('name', 'Newsletter signup');
-    body.set('message', `Please add ${email} to the TEDxKI newsletter.`);
-    body.set('team', NEWSLETTER.team);
     body.set('form', 'newsletter');
-    body.set('subject', `Newsletter signup from ${email}`);
-    body.set('consent', 'Yes');
 
     button.disabled = true;
     say('info', 'Signing you up…');
@@ -1635,7 +1625,7 @@ function initNewsletter() {
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.ok) throw new Error(result.error || 'Not sent');
       form.reset();
-      say('success', 'Thank you! You are on the list.');
+      say('success', 'Almost there! Check your inbox and click the link to confirm.');
     } catch (error) {
       console.warn('Newsletter:', error.message);
       const mail = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Newsletter signup')}&body=${encodeURIComponent(`Please add ${email} to the TEDxKI newsletter.`)}`;
