@@ -175,7 +175,7 @@ h1:focus {
   font-weight: 600;
   color: var(--color-black);
   background-color: var(--color-white);
-  border-radius: 999px;
+  border-radius: 0;
   transform: translateY(-200%);
 }
 
@@ -360,7 +360,7 @@ h1:focus {
   padding: 1.25rem 1.5rem;
   color: var(--color-muted);
   border: 1px dashed var(--color-border);
-  border-radius: 12px;
+  border-radius: 0;
 }
 
 /* Buttons: pills with a round arrow at the end */
@@ -387,7 +387,7 @@ h1:focus {
   color: var(--btn-fg);
   background-color: var(--btn-bg);
   border: 1.5px solid var(--btn-border);
-  border-radius: 999px;
+  border-radius: 0;
   transition:
     color var(--transition),
     background-color var(--transition),
@@ -416,7 +416,7 @@ h1:focus {
   overflow: hidden;
   color: var(--arrow-fg);
   background-color: var(--arrow-bg);
-  border-radius: 50%;
+  border-radius: 0;
   transition:
     color var(--transition),
     background-color var(--transition);
@@ -500,7 +500,7 @@ h1:focus {
   flex-shrink: 0;
   color: var(--color-text);
   border: 1px solid var(--color-border);
-  border-radius: 50%;
+  border-radius: 0;
   transition:
     color var(--transition),
     background-color var(--transition),
@@ -708,7 +708,7 @@ h1:focus {
   width: 44px;
   height: 44px;
   padding: 10px;
-  border-radius: 50%;
+  border-radius: 0;
   transition: background-color var(--transition);
 }
 
@@ -1188,7 +1188,7 @@ h1:focus {
   overflow: hidden;
   color: var(--color-ink);
   background-color: #e6e5df;
-  border-radius: 20px;
+  border-radius: 0;
 }
 
 .next__visual img {
@@ -1355,7 +1355,7 @@ h1:focus {
   width: 2.9rem;
   height: 2.9rem;
   border: 1.5px solid currentColor;
-  border-radius: 50%;
+  border-radius: 0;
   transition:
     color var(--transition),
     background-color var(--transition),
@@ -1704,7 +1704,7 @@ h1:focus {
   padding: clamp(1.25rem, 3vw, 2rem);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 20px;
+  border-radius: 0;
 }
 
 @media (min-width: 720px) {
@@ -1741,7 +1741,7 @@ h1:focus {
   background:
     radial-gradient(70% 55% at 50% 45%, rgba(235, 0, 40, 0.28), transparent 70%),
     #000000;
-  border-radius: 14px;
+  border-radius: 0;
 }
 
 .event__poster .art {
@@ -1827,7 +1827,7 @@ h1:focus {
   overflow: hidden;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 16px;
+  border-radius: 0;
   transition: border-color var(--transition);
 }
 
@@ -1869,7 +1869,7 @@ h1:focus {
   height: 2.75rem;
   color: var(--color-white);
   background-color: var(--color-primary);
-  border-radius: 50%;
+  border-radius: 0;
   transition: transform var(--transition);
 }
 
@@ -2002,7 +2002,7 @@ h1:focus {
   height: 3rem;
   font-size: 0.95rem;
   font-weight: 600;
-  border-radius: 50%;
+  border-radius: 0;
 }
 
 /* Photo heroes (Team and Sponsors) */
@@ -2151,7 +2151,7 @@ h1:focus {
   font-size: 2rem;
   color: var(--color-ink);
   background-color: var(--color-paper);
-  border-radius: 12px;
+  border-radius: 0;
   transition: transform var(--transition);
 }
 
@@ -2306,7 +2306,7 @@ h1:focus {
   overflow: hidden;
   background-color: var(--color-white);
   border: 1px solid var(--color-border);
-  border-radius: 18px;
+  border-radius: 0;
   transition: border-color var(--transition);
 }
 
@@ -2370,7 +2370,7 @@ a.carousel__card:hover {
   overflow: hidden;
   color: var(--color-white);
   background-color: var(--color-black);
-  border-radius: 18px;
+  border-radius: 0;
 }
 
 .photo-card img {
@@ -2442,7 +2442,7 @@ a.carousel__card:hover {
   padding: clamp(1.5rem, 3vw, 2rem);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 20px;
+  border-radius: 0;
 }
 
 .tier--silver {
@@ -2473,7 +2473,7 @@ a.carousel__card:hover {
   width: 0.7rem;
   height: 0.7rem;
   background-color: var(--tier-color);
-  border-radius: 50%;
+  border-radius: 0;
 }
 
 .tier__price {
@@ -2625,7 +2625,7 @@ a.logo-cell:focus-visible img {
   overflow: hidden;
   color: var(--color-ink);
   background-color: var(--color-white);
-  border-radius: 20px;
+  border-radius: 0;
 }
 
 .form-tabs {
@@ -2703,7 +2703,7 @@ a.logo-cell:focus-visible img {
   font-size: 1rem;
   background-color: var(--color-white);
   border: 1px solid #cfcfcf;
-  border-radius: 10px;
+  border-radius: 0;
   transition:
     border-color var(--transition),
     box-shadow var(--transition);
@@ -2774,7 +2774,7 @@ select.field__input {
   font-size: var(--fs-sm);
   background-color: var(--color-white);
   border: 1px dashed #b5b5b5;
-  border-radius: 10px;
+  border-radius: 0;
   cursor: pointer;
   transition:
     border-color var(--transition),
@@ -2821,7 +2821,7 @@ select.field__input {
   padding: 0.5rem 0.5rem 0.5rem 0.9rem;
   font-size: var(--fs-sm);
   background-color: #f4f4f4;
-  border-radius: 8px;
+  border-radius: 0;
 }
 
 .upload__name {
@@ -2867,7 +2867,7 @@ select.field__input {
   font-size: var(--fs-sm);
   background-color: #f4f4f4;
   border-left: 3px solid #111111;
-  border-radius: 0 8px 8px 0;
+  border-radius: 0;
 }
 
 .form__status.is-error {
@@ -2938,7 +2938,7 @@ select.field__input {
   color: var(--color-white);
   background-color: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 999px;
+  border-radius: 0;
   transition:
     border-color var(--transition),
     background-color var(--transition);
@@ -3080,7 +3080,7 @@ select.field__input {
   height: 2.5rem;
   color: var(--color-text);
   border: 1px solid var(--color-border);
-  border-radius: 50%;
+  border-radius: 0;
   transition:
     color var(--transition),
     background-color var(--transition),
@@ -3115,7 +3115,7 @@ select.field__input {
   color: var(--color-ink);
   background-color: var(--color-white);
   border: 0;
-  border-radius: 20px;
+  border-radius: 0;
 }
 
 .dialog::backdrop {
@@ -3144,7 +3144,7 @@ select.field__input {
   width: 44px;
   height: 44px;
   color: inherit;
-  border-radius: 50%;
+  border-radius: 0;
 }
 
 .dialog__close:hover {
