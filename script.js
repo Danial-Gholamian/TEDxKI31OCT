@@ -8,10 +8,21 @@ const UPLOAD_OPTIONS = {
 };
 
 const EVENTS = [
-  { year: 2027, theme: "To be announced", date: "To be announced", venue: "To be announced", summary: "The next TEDxKI is being planned now. The theme, speakers and tickets will be announced here first.", talks: [], hosts: [], performers: [] },
+  {
+    year: 2027,
+    theme: "Paradox: The Beauty of Contradiction",
+    art: "paradox",
+    date: "17 April 2027",
+    venue: "Karolinska Institutet, Solna",
+    summary: "Opposing truths coexist across science, AI, technology and society. By embracing complexity rather than avoiding it, we open the door to new ideas.",
+    talks: [],
+    hosts: [],
+    performers: [],
+  },
   {
     year: 2026,
     theme: "Momentum: Ideas in Motion",
+    art: "momentum",
     date: "18 April 2026",
     venue: "Medicinska Föreningen Aula",
     summary: "The theme for this year “Momentum” describes the invisible force that turns sparks into revolutions, ideas into action, and individuals into movements. Momentum is more than just the physics phenomenon of force or speed of an object in motion. It is the direction, purpose, and persistence that drives our actions to achieve a result.",
@@ -36,6 +47,7 @@ const EVENTS = [
   {
     year: 2025,
     theme: "Unwritten Letters: Voicing the Unspoken",
+    art: "letters",
     date: "29 March 2025",
     venue: "Aula Medica",
     summary: "Our lives are filled with thoughts, emotions, and reflections that often remain unexpressed. TEDxKI’s theme, “Unwritten Letters: Voicing the Unspoken,” invites speakers to explore these hidden truths, like letters never sent or words left unsaid. From personal reflections to bold ideas, this theme delves into the stories and perspectives that challenge, inspire, and connect us.",
@@ -60,6 +72,7 @@ const EVENTS = [
   {
     year: 2024,
     theme: "Lights Out",
+    art: "lights",
     date: "23 March 2024",
     venue: "Aula Medica",
     summary: "What Happens Now? From personal journeys to societal shifts, this theme delves into the profound question: what do we do when the familiar light dims, and we're faced with uncertainty? Join us on a journey through life's uncharted moments on March, 23rd 2024 - mark your calendars now! Get ready to explore how we #challenge adversity, #overcome obstacles, and #thrive in the path of uncertainty.",
@@ -82,6 +95,7 @@ const EVENTS = [
   {
     year: 2023,
     theme: "The Butterfly Effect",
+    art: "butterfly",
     date: "17 March 2023",
     venue: "Aula Medica",
     summary: "How a small change can impact the whole world. Have you ever had one moment that you look back on now and think how big of an impact it had on your life? What if you dared to #believe in something impossible? Join us on a journey on how a small #act can #evolve into something incredible. We are living in an ever changing world that requires innovative ideas that can tackle global challenges.",
@@ -104,6 +118,7 @@ const EVENTS = [
   {
     year: 2022,
     theme: "CTRL+R",
+    art: "ctrl",
     date: "18 March 2022",
     venue: "Aula Medica",
     summary: "CTRL+R, the symbol for refreshing. How often have you been stuck on a page and had to restart your browser? We've all been there. But what if we're stuck in reality? Today more than ever, we are aware that sometimes we need to #reload , #recharge or #refresh our lives, environment, and system. We are stuck between global crises like the pandemic, recession and climate change.",
@@ -123,6 +138,7 @@ const EVENTS = [
   {
     year: 2021,
     theme: "From Mirage To Oasis",
+    art: "mirage",
     date: "17 March 2021",
     venue: "Aula Medica",
     summary: "TEDxKI’s From Mirage to Oasis was the first TEDx event to be held at Karolinska Institutet in a decade! Presented virtually during the pandemic, the event seeked to explore the process of pursuit, discovery, and transformation through short varied talks and many opportunities to mingle with fellow attendees.",
@@ -153,6 +169,7 @@ const TEAM_GROUPS = [
 const TEAMS = [
   {
     year: 2026,
+    photo: 'images/team/team-2026.webp',
     members: {
       Executive: [
         { name: "Karolina Kublickiene", role: "License Holder", photo: "https://images.ctfassets.net/4fo2kk5ozptr/1nhDZvwXL0DQ0nYeCGpcKC/16da8543d1c146113d9bda38d5ecc433/imageKK_-_Marius_Kublickas.png?fm=webp&q=80&w=600", linkedin: "https://ki.se/personer/karolina-kublickiene" },
@@ -348,13 +365,16 @@ const TEAMS = [
 
 const SPONSOR_TIERS = [
   {
-    id: 'platinum',
-    name: 'Platinum',
-    price: 'SEK 25,000+',
+    id: 'silver',
+    name: 'Silver',
+    price: 'SEK 6,000+',
     benefits: [
-      'All Gold benefits',
-      '4 individual social media posts',
-      'Booth at the event',
+      'Company logo on the brochure and website',
+      'Company mention on social media',
+      '1 individual social media post',
+      'Free tickets',
+      '15% discounted tickets',
+      'Refreshments and fika',
     ],
   },
   {
@@ -371,16 +391,13 @@ const SPONSOR_TIERS = [
     ],
   },
   {
-    id: 'silver',
-    name: 'Silver',
-    price: 'SEK 6,000+',
+    id: 'platinum',
+    name: 'Platinum',
+    price: 'SEK 25,000+',
     benefits: [
-      'Company logo on the brochure and website',
-      'Company mention on social media',
-      '1 individual social media post',
-      'Free tickets',
-      '15% discounted tickets',
-      'Refreshments and fika',
+      'All Gold benefits',
+      '4 individual social media posts',
+      'Booth at the event',
     ],
   },
 ];
@@ -409,25 +426,66 @@ const PAGES = ['home', 'events', 'team', 'sponsors', 'contact'];
 const PAGE_ALIASES = {
   'become-a-sponsor': { page: 'contact', tab: 'sponsor' },
   'apply-to-speak': { page: 'contact', tab: 'speaker' },
+  'next-event': { page: 'home', section: 'next-event' },
+  'sponsor-levels': { page: 'sponsors', section: 'sponsor-levels' },
 };
 
 const VOLUNTEERING = {
   formUrl: '',
   soonText: 'Applications for volunteers for the 2027 event will open soon. Follow us to hear the moment they do.',
 };
+const ART = {
+  paradox: {
+    box: '0 0 240 300',
+    svg: '<path class="art-line" d="M26.7 247.0L64.0 182.3L101.3 117.7L138.7 182.3L176.0 182.3L101.3 53.0L82.7 85.3L26.7 182.3L8.0 214.7Z"/><path class="art-red" d="M213.3 182.3L138.7 53.0L101.3 53.0L176.0 182.3L64.0 182.3L82.7 214.7L232.0 214.7Z"/><path class="art-ink" d="M26.7 247.0L64.0 247.0L213.3 247.0L232.0 214.7L82.7 214.7L64.0 182.3ZM64.0 182.3L101.3 182.3L120.0 150.0L101.3 117.7Z"/>',
+  },
+  momentum: {
+    box: '0 0 240 300',
+    svg: '<circle class="art-dots art-dots--faint" cx="120" cy="176" r="36"/><path class="art-dots" d="M120 140A36 36 0 0 1 120 212"/><circle class="art-dots art-dots--faint" cx="120" cy="176" r="47"/><path class="art-dots" d="M120 129A47 47 0 0 1 120 223"/><circle class="art-dots art-dots--faint" cx="120" cy="176" r="58"/><path class="art-dots" d="M120 118A58 58 0 0 1 120 234"/><circle class="art-dots art-dots--faint" cx="120" cy="176" r="69"/><path class="art-dots" d="M120 107A69 69 0 0 1 120 245"/><circle class="art-dots art-dots--faint" cx="120" cy="176" r="80"/><path class="art-dots" d="M120 96A80 80 0 0 1 120 256"/><circle class="art-dots art-dots--faint" cx="120" cy="176" r="91"/><path class="art-dots" d="M120 85A91 91 0 0 1 120 267"/><circle class="art-dots art-dots--faint" cx="120" cy="176" r="102"/><path class="art-dots" d="M120 74A102 102 0 0 1 120 278"/><circle class="art-dots art-dots--faint" cx="120" cy="176" r="113"/><path class="art-dots" d="M120 63A113 113 0 0 1 120 289"/><g transform="translate(120 0)"><g class="art-sway"><path class="art-line" d="M0 0V154"/><circle class="art-ball" cx="0" cy="176" r="22"/><circle class="art-ball-light" cx="-7" cy="168" r="11"/><circle class="art-shine" cx="-9" cy="165" r="3.5"/></g></g>',
+  },
+  letters: {
+    box: '0 0 240 300',
+    svg: '<g class="art-float"><rect class="art-line art-bg" x="62" y="52" width="116" height="118"/><path class="art-faint" d="M78 76H162M78 92H162M78 108H140"/></g><path class="art-line art-bg" d="M40 112H200V232H40Z"/><path class="art-faint" d="M40 232L104 178M200 232L136 178"/><path class="art-line" d="M40 112L120 176L200 112"/><circle class="art-red" cx="120" cy="176" r="15"/><circle class="art-seal" cx="120" cy="176" r="8"/>',
+  },
+  lights: {
+    box: '0 0 240 300',
+    svg: '<path class="art-faint art-rays" d="M120 36V54M62 60L75 73M178 60L165 73M38 118H56M184 118H202"/><path class="art-line" d="M96 186C96 168 70 154 70 120A50 50 0 0 1 170 120C170 154 144 168 144 186Z"/><path class="art-line" d="M98 198H142M100 210H140M106 222H134"/><path class="art-red-line art-flicker" d="M104 150L110 128L116 150L122 128L128 150L134 128L140 150"/><path class="art-faint" d="M104 150V186M140 150V186"/>',
+  },
+  butterfly: {
+    box: '0 0 240 300',
+    svg: '<path class="art-dots" d="M30 270C70 268 92 240 108 214"/><g class="art-flap-left"><path class="art-red" d="M118 124C96 76 44 64 40 104C36 138 82 150 118 142Z"/><path class="art-red" d="M118 150C92 156 62 182 78 206C92 226 114 196 118 168Z"/></g><g class="art-flap-right"><path class="art-line" d="M122 124C144 76 196 64 200 104C204 138 158 150 122 142Z"/><path class="art-line" d="M122 150C148 156 178 182 162 206C148 226 126 196 122 168Z"/></g><path class="art-line art-thick" d="M120 116V196"/><path class="art-line" d="M119 116C112 96 104 88 94 84M121 116C128 96 136 88 146 84"/>',
+  },
+  ctrl: {
+    box: '0 0 240 300',
+    svg: '<g class="art-spin"><path class="art-red-line art-thick" d="M151 96A34 34 0 1 1 141 72"/><path class="art-red" d="M134 58L152 70L136 84Z"/></g><rect class="art-line" x="24" y="160" width="90" height="64" rx="10"/><path class="art-faint" d="M32 168H106V208H32Z"/><text class="art-text" x="69" y="198" text-anchor="middle">ctrl</text><text class="art-text art-text--big" x="132" y="203" text-anchor="middle">+</text><rect class="art-red-line" x="150" y="160" width="66" height="64" rx="10"/><text class="art-text art-text--big art-text--red" x="183" y="204" text-anchor="middle">R</text>',
+  },
+  mirage: {
+    box: '0 0 240 300',
+    svg: '<circle class="art-red" cx="120" cy="128" r="62"/><path class="art-bg" d="M50 150H190V156H50ZM50 166H190V174H50ZM50 182H190V192H50Z"/><path class="art-line" d="M0 194C52 176 92 204 140 188S214 176 240 184"/><path class="art-faint" d="M0 222C64 206 120 230 240 212"/><path class="art-dots art-shimmer" d="M70 248H170M88 262H152M104 276H136"/>',
+  },
+  cradle: {
+    box: '0 0 240 250',
+    svg: '<path class="art-line" d="M40 30H200M48 30V226M192 30V226M24 226H216"/><g transform="translate(72 30)"><g class="art-swing-left"><path class="art-line art-thin" d="M0 0V150"/><circle class="art-red" cx="0" cy="162" r="12"/></g></g><g transform="translate(96 30)"><g class=""><path class="art-line art-thin" d="M0 0V150"/><circle class="art-line" cx="0" cy="162" r="12"/></g></g><g transform="translate(120 30)"><g class=""><path class="art-line art-thin" d="M0 0V150"/><circle class="art-line" cx="0" cy="162" r="12"/></g></g><g transform="translate(144 30)"><g class=""><path class="art-line art-thin" d="M0 0V150"/><circle class="art-line" cx="0" cy="162" r="12"/></g></g><g transform="translate(168 30)"><g class="art-swing-right"><path class="art-line art-thin" d="M0 0V150"/><circle class="art-red" cx="0" cy="162" r="12"/></g></g>',
+  },
+  aula: {
+    box: '0 0 900 300',
+    svg: '<path class="art-faint" d="M748 47L756 51L776 42M782 41L804 51L828 40L852 51L860 47M663 63L672 67L692 58M698 57L720 67L744 56L768 67L792 56L816 67L840 56L860 65M562 82L564 83L568 81M596 76L612 83L636 72L660 83L684 72L708 83L732 72L756 83L780 72L804 83L828 72L852 83L860 79M478 98L480 99L485 97M512 92L528 99L552 88L576 99L600 88L624 99L648 88L672 99L696 88L720 99L744 88L768 99L792 88L816 99L840 88L860 97M411 111L420 115L441 105M445 105L468 115L492 104L516 115L540 104L564 115L588 104L612 115L636 104L660 115L684 104L708 115L732 104L756 115L780 104L804 115L828 104L852 115L860 111M327 127L336 131L358 121M361 120L384 131L408 120L432 131L456 120L480 131L504 120L528 131L552 120L576 131L600 120L624 131L648 120L672 131L696 120L720 131L744 120L768 131L792 120L816 131L840 120L860 129M226 146L228 147L234 145M260 140L276 147L300 136L324 147L348 136L372 147L396 136L420 147L444 136L468 147L492 136L516 147L540 136L564 147L588 136L612 147L636 136L660 147L684 136L708 147L732 136L756 147L780 136L804 147L828 136L852 147L860 143M142 162L144 163L150 160M176 156L192 163L216 152L240 163L264 152L288 163L312 152L336 163L360 152L384 163L408 152L432 163L456 152L480 163L504 152L528 163L552 152L576 163L600 152L624 163L648 152L672 163L696 152L720 163L744 152L768 163L792 152L816 163L840 152L860 161M110 169L132 179L156 168L180 179L204 168L228 179L252 168L276 179L300 168L324 179L348 168L372 179L396 168L420 179L444 168L468 179L492 168L516 179L540 168L564 179L588 168L612 179L636 168L660 179L684 168L708 179L732 168L756 179L780 168L804 179L828 168L852 179L860 175M102 193L120 184L144 195L168 184L192 195L216 184L240 195L264 184L288 195L312 184L336 195L360 184L384 195L408 184L432 195L456 184L480 195L504 184L528 195L552 184L576 195L600 184L624 195L648 184L672 195L696 184L720 195L744 184L768 195L792 184L816 195L840 184L860 193M97 205L108 200L132 211L156 200L180 211L204 200L228 211L252 200L276 211L300 200L324 211L348 200L372 211L396 200L420 211L444 200L468 211L492 200L516 211L540 200L564 211L588 200L612 211L636 200L660 211L684 200L708 211L732 200L756 211L780 200L804 211L828 200L852 211L860 207M91 225L96 227L120 216L144 227L168 216L192 227L216 216L240 227L264 216L288 227L312 216L336 227L360 216L384 227L408 216L432 227L456 216L480 227L504 216L528 227L552 216L576 227L600 216L624 227L648 216L672 227L696 216L720 227L744 216L768 227L792 216L816 227L840 216L860 225M85 243L108 232L132 243L156 232L180 243L204 232L228 243L252 232L276 243L300 232L324 243L348 232L372 243L396 232L420 243L444 232L468 243L492 232L516 243L540 232L564 243L588 232L612 243L636 232L660 243L684 232L708 243L732 232L756 243L780 232L804 243L828 232L852 243L860 239M81 252L96 259L120 248L144 259L168 248L192 259L216 248L240 259L264 248L288 259L312 248L336 259L360 248L384 259L408 248L432 259L456 248L480 259L504 248L528 259L552 248L576 259L600 248L624 259L648 248L672 259L696 248L720 259L744 248L768 259L792 248L816 259L840 248L860 257M75 271L84 275L108 264L132 275L156 264L180 275L204 264L228 275L252 264L276 275L300 264L324 275L348 264L372 275L396 264L420 275L444 264L468 275L492 264L516 275L540 264L564 275L588 264L612 275L636 264L660 275L684 264L708 275L732 264L756 275L780 264L804 275L828 264L852 275L860 271M72 280L85 286M107 286L120 280L133 286M155 286L168 280L181 286M203 286L216 280L229 286M251 286L264 280L277 286M299 286L312 280L325 286M347 286L360 280L373 286M395 286L408 280L421 286M443 286L456 280L469 286M491 286L504 280L517 286M539 286L552 280L565 286M587 286L600 280L613 286M635 286L648 280L661 286M683 286L696 280L709 286M731 286L744 280L757 286M779 286L792 280L805 286M827 286L840 280L853 286"/><path class="art-line" d="M70 286L110 168L860 26L860 286"/><path class="art-line" d="M0 286H900"/><circle class="art-line" cx="40" cy="248" r="22"/><path class="art-line" d="M40 270V286"/><circle class="art-line" cx="884" cy="256" r="16"/><path class="art-line" d="M884 272V286"/>',
+  },
+};
+
 const DESKTOP_QUERY = '(min-width: 860px)';
 
-const HERO_PHOTOS = [
-  { src: 'images/hero/speaker-blue.webp', alt: 'A speaker on the red circle in front of the TEDxKI letters', focus: '58% 50%' },
-  { src: 'images/hero/fan-dance.webp', alt: 'Dancers with orange fans performing on stage', focus: '55% 40%' },
-  { src: 'images/hero/tedxki-letters.webp', alt: 'The TEDxKI letters on stage', focus: '55% 50%' },
-  { src: 'images/hero/solo-dance.webp', alt: 'A solo dancer with a fan under purple light', focus: '62% 50%' },
-  { src: 'images/hero/camilla-hamid.webp', alt: 'Camilla Hamid giving her talk to a full audience', focus: '50% 50%' },
-  { src: 'images/hero/letter-tree.webp', alt: 'Guests at the Untold Letter Tree during the break', focus: '55% 50%' },
-  { src: 'images/hero/lights-out-audience.webp', alt: 'The audience waiting for Lights Out to begin', focus: '65% 50%' },
-  { src: 'images/hero/foyer.webp', alt: 'Guests mingling in the sunlit foyer', focus: '40% 50%' },
-  { src: 'images/hero/phone-stage.webp', alt: 'A guest filming the hosts on stage with a phone', focus: '62% 50%' },
-  { src: 'images/hero/lights-out-stage.webp', alt: 'The Lights Out stage set for a performance', focus: '55% 50%' },
+const PHOTOS = [
+  { src: 'images/hero/foyer.webp', alt: 'Guests mingling in the sunlit foyer', width: 1600, height: 1067, focus: '40% 50%' },
+  { src: 'images/hero/fan-dance.webp', alt: 'Dancers with orange fans performing on stage', width: 1600, height: 994, focus: '55% 40%' },
+  { src: 'images/hero/lights-out-audience.webp', alt: 'The audience waiting for Lights Out to begin', width: 1600, height: 1066, focus: '65% 50%' },
+  { src: 'images/hero/speaker-blue.webp', alt: 'A speaker on the red circle in front of the TEDxKI letters', width: 1600, height: 1066, focus: '58% 50%' },
+  { src: 'images/hero/letter-tree.webp', alt: 'Guests at the Untold Letter Tree during the break', width: 1600, height: 1067, focus: '55% 50%' },
+  { src: 'images/hero/solo-dance.webp', alt: 'A solo dancer with a fan under purple light', width: 1600, height: 952, focus: '62% 50%' },
+  { src: 'images/hero/camilla-hamid.webp', alt: 'Camilla Hamid giving her talk to a full audience', width: 1024, height: 768, focus: '50% 50%' },
+  { src: 'images/hero/tedxki-letters.webp', alt: 'The TEDxKI letters on stage', width: 1600, height: 1066, focus: '55% 50%' },
+  { src: 'images/hero/lights-out-stage.webp', alt: 'The Lights Out stage set for a performance', width: 1600, height: 1066, focus: '55% 50%' },
+  { src: 'images/hero/phone-stage.webp', alt: 'A guest filming the hosts on stage with a phone', width: 1600, height: 1066, focus: '62% 50%' },
 ];
 
 const INTRO_OPTIONS = {
@@ -437,21 +495,23 @@ const INTRO_OPTIONS = {
   actions: [0.6, 0.85],
 };
 
-const MOSAIC_OPTIONS = {
-  tiles: 8,
-  intervalMs: 2800,
-  revealMs: 1100,
+const MARQUEE_OPTIONS = {
+  photoSpeed: 45,
+  logoSpeed: 50,
 };
 
-const STAGE_OPTIONS = {
-  intervalMs: 2800,
-  slideMs: 900,
-  phoneQuad: [[64.98, 31.19], [73.55, 26.57], [73.65, 46.78], [65.03, 47.94]],
+const CAROUSEL_OPTIONS = {
+  intervalMs: 3200,
 };
 
 const COUNTER_OPTIONS = {
-  duration: 1600,
-  threshold: 0.6,
+  duration: 900,
+  threshold: 0.5,
+};
+
+const NEWSLETTER = {
+  // Sign-ups are emailed to this team through the form Worker (marketing falls back to the executive inbox).
+  team: 'marketing',
 };
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -480,6 +540,16 @@ function icon(name) {
   use.setAttribute('href', `#icon-${name}`);
   svg.append(use);
   return svg;
+}
+
+function title(tag, light, bold, extraClass = '') {
+  return el(
+    tag,
+    { class: `title ${extraClass}`.trim() },
+    el('span', { class: 'title__light', text: light }),
+    ' ',
+    el('span', { class: 'title__bold' }, bold, el('span', { class: 'title__dot', text: '.' })),
+  );
 }
 
 function initials(name) {
@@ -512,6 +582,26 @@ function linkedinButton(person) {
     },
     icon('linkedin'),
   );
+}
+
+/* Drawings: the SVG strings in ART are fixed text written for this site */
+
+function renderArt(name) {
+  const art = ART[name];
+  if (!art) return null;
+  const doc = new DOMParser().parseFromString(`<svg xmlns="${SVG_NS}" viewBox="${art.box}">${art.svg}</svg>`, 'image/svg+xml');
+  const svg = document.importNode(doc.documentElement, true);
+  svg.setAttribute('class', `art art--${name}`);
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  return svg;
+}
+
+function initArt() {
+  document.querySelectorAll('[data-art]').forEach((slot) => {
+    const svg = renderArt(slot.dataset.art);
+    if (svg) slot.replaceChildren(svg);
+  });
 }
 
 /* Header, navigation, pages */
@@ -557,6 +647,13 @@ function initNavigation() {
   });
 }
 
+function scrollToSection(name) {
+  const target = document.querySelector(`[data-section="${name}"]`);
+  if (!target) return false;
+  target.scrollIntoView({ behavior: 'instant', block: 'start' });
+  return true;
+}
+
 function initRouter() {
   const pages = new Map([...document.querySelectorAll('[data-page]')].map((page) => [page.dataset.page, page]));
   const links = document.querySelectorAll('.nav__link');
@@ -590,12 +687,15 @@ function initRouter() {
       document.title = page.dataset.title || 'TEDxKI';
     }
 
-    if (current !== null) {
-      if (changed) {
-        page.classList.remove('is-entering');
-        void page.offsetWidth;
-        page.classList.add('is-entering');
-      }
+    if (current !== null && changed && !route.section) {
+      page.classList.remove('is-entering');
+      void page.offsetWidth;
+      page.classList.add('is-entering');
+    }
+
+    if (route.section) {
+      requestAnimationFrame(() => scrollToSection(route.section));
+    } else if (current !== null) {
       window.scrollTo({ top: 0, behavior: 'instant' });
       if (fromNavigation) page.querySelector('h1')?.focus({ preventScroll: true });
     }
@@ -605,82 +705,21 @@ function initRouter() {
   }
 
   document.addEventListener('click', (event) => {
-    if (event.target.closest('a[href="#"]')) event.preventDefault();
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.defaultPrevented) return;
+    if (link.getAttribute('href') === '#') {
+      event.preventDefault();
+      return;
+    }
+    // Clicking a link to the page you are on fires no hashchange, so show it again by hand.
+    if (link.hash === window.location.hash) show(true);
   });
 
   window.addEventListener('hashchange', () => show(true));
   show(false);
 }
 
-/* Home: scroll scene */
-
-/* Home hero: photo mosaic that swaps one picture at a time */
-
-function mosaicImage(photo, eager) {
-  return el('img', {
-    class: 'mosaic__img',
-    src: photo.src,
-    alt: photo.alt,
-    loading: eager ? 'eager' : 'lazy',
-    decoding: 'async',
-    style: `object-position: ${photo.focus}`,
-  });
-}
-
-function createMosaic(root, photos, options) {
-  const shown = photos.slice(0, options.tiles);
-  const pool = photos.slice(options.tiles);
-  const tiles = shown.map((photo, index) => el('div', { class: 'mosaic__tile' }, mosaicImage(photo, index < 2)));
-  const edges = ['inset(100% 0 0 0)', 'inset(0 100% 0 0)', 'inset(0 0 100% 0)', 'inset(0 0 0 100%)'];
-  const pick = (list) => list[Math.floor(Math.random() * list.length)];
-  let last = -1;
-  let timer = null;
-  let visible = false;
-
-  root.replaceChildren(...tiles);
-
-  async function swap() {
-    if (!pool.length) return;
-    let index = Math.floor(Math.random() * tiles.length);
-    if (index === last) index = (index + 1) % tiles.length;
-    last = index;
-
-    const incoming = pool.shift();
-    const image = mosaicImage(incoming, true);
-    await image.decode().catch(() => {});
-
-    const tile = tiles[index];
-    const current = tile.lastElementChild;
-    image.classList.add('is-entering');
-    image.style.setProperty('--from', pick(edges));
-    tile.append(image);
-    image.getBoundingClientRect();
-    image.classList.remove('is-entering');
-    current.classList.add('is-leaving');
-    setTimeout(() => current.remove(), options.revealMs);
-
-    pool.push(shown[index]);
-    shown[index] = incoming;
-  }
-
-  function update() {
-    const run = visible && !document.hidden && !reducedMotion.matches;
-    if (run && !timer) timer = setInterval(swap, options.intervalMs);
-    if (!run && timer) {
-      clearInterval(timer);
-      timer = null;
-    }
-  }
-
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    update();
-  }).observe(root);
-  document.addEventListener('visibilitychange', update);
-  reducedMotion.addEventListener('change', update);
-}
-
-/* Home hero: scroll intro that plays once per visit */
+/* Home hero: scroll intro over a background video, played once per visit */
 
 function readFlag(key) {
   try {
@@ -759,16 +798,165 @@ function createIntro(root, options) {
   update();
 }
 
+function initIntroVideo(video) {
+  if (!video) return;
+  const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+  let visible = false;
+
+  function update() {
+    const run = visible && !document.hidden && !reducedMotion.matches && !saveData;
+    if (run) {
+      video.preload = 'auto';
+      const playing = video.play();
+      if (playing) playing.catch(() => {});
+    } else if (!video.paused) {
+      video.pause();
+    }
+  }
+
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }).observe(video);
+  document.addEventListener('visibilitychange', update);
+  reducedMotion.addEventListener('change', update);
+}
+
 function initHero() {
   const intro = document.querySelector('[data-intro]');
-  const mosaic = document.querySelector('[data-mosaic]');
   if (intro) createIntro(intro, INTRO_OPTIONS);
-  if (mosaic) createMosaic(mosaic, HERO_PHOTOS, MOSAIC_OPTIONS);
+  initIntroVideo(document.querySelector('[data-intro-video]'));
+}
+
+/* Home: endless photo and logo reels */
+
+function createMarquee(root, items, renderItem, speed) {
+  if (!root || !items.length) return;
+  const first = el('div', { class: 'marquee__set' }, items.map(renderItem));
+  const copy = el('div', { class: 'marquee__set', 'aria-hidden': 'true' }, items.map(renderItem));
+  copy.inert = true;
+  const track = el('div', { class: 'marquee__track' }, first, copy);
+  root.replaceChildren(track);
+
+  const setDuration = () => {
+    const width = first.getBoundingClientRect().width;
+    if (width) track.style.setProperty('--duration', `${(width / speed).toFixed(1)}s`);
+  };
+
+  new ResizeObserver(setDuration).observe(first);
+  new IntersectionObserver(([entry]) => root.classList.toggle('is-paused', !entry.isIntersecting)).observe(root);
+}
+
+function initReels() {
+  createMarquee(
+    document.querySelector('[data-photo-reel]'),
+    PHOTOS,
+    (photo) => el('div', { class: 'marquee__item' }, el('img', {
+      src: photo.src,
+      alt: photo.alt,
+      width: photo.width,
+      height: photo.height,
+      loading: 'lazy',
+      decoding: 'async',
+      style: `object-position: ${photo.focus}`,
+    })),
+    MARQUEE_OPTIONS.photoSpeed,
+  );
+
+  createMarquee(
+    document.querySelector('[data-logo-reel]'),
+    SPONSORS,
+    (sponsor, index) => {
+      const logo = sponsorLogo(sponsor, index);
+      return sponsor.url
+        ? el('a', { class: 'marquee__item', href: sponsor.url, target: '_blank', rel: 'noopener', 'aria-label': sponsor.name }, logo)
+        : el('div', { class: 'marquee__item' }, logo);
+    },
+    MARQUEE_OPTIONS.logoSpeed,
+  );
+}
+
+/* Home: "One community. Many perspectives." slides in from both sides while scrolling */
+
+function initSlideIn() {
+  const text = document.querySelector('[data-slide-in-text]');
+  if (!text) return;
+  let frame = null;
+
+  function update() {
+    frame = null;
+    if (reducedMotion.matches) {
+      text.style.setProperty('--in', '1');
+      return;
+    }
+    const rect = text.getBoundingClientRect();
+    if (!rect.height) return;
+    const viewport = window.innerHeight;
+    const raw = Math.min(Math.max((viewport - rect.top) / (viewport * 0.7), 0), 1);
+    text.style.setProperty('--in', (1 - Math.pow(1 - raw, 3)).toFixed(4));
+  }
+
+  const request = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', request);
+  document.addEventListener('pagechange', request);
+  reducedMotion.addEventListener('change', request);
+  update();
+}
+
+/* Home: numbers count up quickly from zero */
+
+function initCounters() {
+  const counters = document.querySelectorAll('[data-count]');
+  if (!counters.length || reducedMotion.matches) return;
+
+  const format = new Intl.NumberFormat('en-US');
+  const write = (element, value) => {
+    element.textContent = `${format.format(Math.round(value))}${element.dataset.suffix || ''}`;
+  };
+
+  counters.forEach((counter) => write(counter, 0));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      const target = Number(entry.target.dataset.count);
+      const start = performance.now();
+
+      const tick = (now) => {
+        const progress = Math.min((now - start) / COUNTER_OPTIONS.duration, 1);
+        write(entry.target, target * (1 - Math.pow(1 - progress, 4)));
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: COUNTER_OPTIONS.threshold });
+
+  counters.forEach((counter) => observer.observe(counter));
+}
+
+/* Home: days left until the next event */
+
+function initCountdown() {
+  document.querySelectorAll('[data-countdown]').forEach((node) => {
+    const target = new Date(`${node.dataset.countdown}T00:00:00+02:00`);
+    const days = Math.ceil((target - Date.now()) / 86400000);
+    const wrap = node.closest('[data-countdown-wrap]');
+    if (days < 0) {
+      if (wrap) wrap.hidden = true;
+      return;
+    }
+    node.textContent = days === 0 ? 'Today' : `${days} ${days === 1 ? 'day' : 'days'}`;
+  });
 }
 
 /* Year tabs (Events and Team) */
 
-function createYearTabs(name, items, renderPanel, startIndex = 0) {
+function createYearTabs(name, items, renderPanel, startIndex = 0, onSelect = null) {
   const list = document.querySelector(`[data-tabs="${name}"]`);
   const panel = document.querySelector(`[data-tab-panel="${name}"]`);
   if (!list || !panel || !items.length) return;
@@ -797,6 +985,7 @@ function createYearTabs(name, items, renderPanel, startIndex = 0) {
     });
     panel.setAttribute('aria-labelledby', tabs[index].id);
     panel.replaceChildren(renderPanel(items[index]));
+    if (onSelect) onSelect(items[index]);
 
     if (animate) {
       panel.classList.remove('is-entering');
@@ -878,24 +1067,35 @@ function renderPersonRow(person) {
   );
 }
 
-function renderBlock(title, count, content) {
+function renderBlock(heading, count, content) {
   return el(
     'section',
     { class: 'block' },
-    el('h3', { class: 'block__title' }, title, count !== null && el('span', { class: 'block__count', text: String(count) })),
+    el('h3', { class: 'block__title' }, heading, count !== null && el('span', { class: 'block__count', text: String(count) })),
     content,
   );
 }
 
-function renderPeopleBlock(title, people, emptyText) {
+function renderPeopleBlock(heading, people, emptyText) {
   const content = people.length
     ? el('ul', { class: 'person-list' }, people.map(renderPersonRow))
     : el('p', { class: 'empty-note', text: emptyText });
-  return renderBlock(title, people.length || null, content);
+  return renderBlock(heading, people.length || null, content);
 }
 
 function renderFact(iconName, label, value) {
   return el('div', { class: 'fact' }, icon(iconName), el('div', {}, el('dt', { text: label }), el('dd', { text: value })));
+}
+
+function renderPoster(event) {
+  const art = renderArt(event.art);
+  if (!art) return null;
+  return el(
+    'figure',
+    { class: 'event__poster', 'aria-hidden': 'true' },
+    art,
+    el('figcaption', { class: 'event__poster-name', text: event.theme.split(':')[0].trim() }),
+  );
 }
 
 function renderEvent(event) {
@@ -909,6 +1109,7 @@ function renderEvent(event) {
     el(
       'header',
       { class: 'event__head' },
+      renderPoster(event),
       el(
         'div',
         { class: 'event__intro' },
@@ -956,18 +1157,24 @@ function renderMember(person) {
 function renderTeam(team) {
   return el(
     'div',
-    {},
-    TEAM_GROUPS.map((group) => {
+    { class: 'team-groups' },
+    TEAM_GROUPS.map((group, index) => {
       const members = team.members[group.name] || [];
+      const count = members.length === 1 ? '1 person' : `${members.length} people`;
       const content = members.length
         ? el('div', { class: 'member-grid' }, members.map(renderMember))
         : el('p', { class: 'empty-note', text: 'Members will be added soon.' });
 
       return el(
         'section',
-        { class: 'block team-group' },
-        el('h3', { class: 'block__title' }, `${group.name} team`, members.length > 0 && el('span', { class: 'block__count', text: String(members.length) })),
-        el('p', { class: 'team-group__intro', text: group.intro }),
+        { class: 'team-group' },
+        el(
+          'div',
+          { class: 'team-group__head' },
+          el('p', { class: 'team-group__meta', text: `${String(index + 1).padStart(2, '0')} · ${count}` }),
+          el('h3', { class: 'team-group__title' }, el('span', { class: 'title__light', text: group.name }), ' ', el('span', { class: 'title__bold', text: 'team' })),
+          el('p', { class: 'team-group__intro', text: group.intro }),
+        ),
         content,
       );
     }),
@@ -975,7 +1182,15 @@ function renderTeam(team) {
 }
 
 function initTeam() {
-  createYearTabs('team', TEAMS, renderTeam);
+  const photo = document.querySelector('[data-team-photo]');
+
+  createYearTabs('team', TEAMS, renderTeam, 0, (team) => {
+    if (!photo) return;
+    photo.hidden = !team.photo;
+    if (!team.photo) return;
+    photo.src = team.photo;
+    photo.alt = `The TEDxKI ${team.year} team`;
+  });
 }
 
 /* Sponsors */
@@ -983,7 +1198,7 @@ function initTeam() {
 function placeholderLogo(name, index) {
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
-  const font = `${[700, 300, 800, 500][index % 4]} 64px Inter, system-ui, sans-serif`;
+  const font = `${[700, 300, 800, 500][index % 4]} 64px "Inter Tight", system-ui, sans-serif`;
   const text = index % 3 === 1 ? name.toUpperCase() : name;
   const mark = 90;
 
@@ -1017,11 +1232,15 @@ function placeholderLogo(name, index) {
   return canvas;
 }
 
-function sponsorLogo(sponsor, index) {
-  if (sponsor.logo) return el('img', { src: sponsor.logo, alt: sponsor.name, loading: 'lazy' });
+function sponsorLogo(sponsor, index, alt = sponsor.name) {
+  if (sponsor.logo) return el('img', { src: sponsor.logo, alt, loading: 'lazy', decoding: 'async' });
   const canvas = placeholderLogo(sponsor.name, index);
-  canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', sponsor.name);
+  if (alt) {
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', alt);
+  } else {
+    canvas.setAttribute('aria-hidden', 'true');
+  }
   return canvas;
 }
 
@@ -1035,9 +1254,9 @@ function renderTiers() {
         'article',
         { class: `tier tier--${tier.id}` },
         el('h3', { class: 'tier__name', text: tier.name }),
-        el('p', { class: 'tier__blurb', text: tier.price }),
+        el('p', { class: 'tier__price', text: tier.price }),
         el('ul', { class: 'tier__list' }, tier.benefits.map((benefit) => el('li', {}, icon('check'), el('span', { text: benefit })))),
-        el('a', { class: 'btn btn--ghost', href: '#become-a-sponsor', 'data-level': tier.name }, `Ask about ${tier.name}`),
+        el('a', { class: 'btn btn--outline', href: '#become-a-sponsor', 'data-level': tier.name }, el('span', { text: `Ask about ${tier.name}` })),
       ),
     ),
   );
@@ -1054,123 +1273,132 @@ function renderSponsorGroups() {
   if (!root) return;
 
   SPONSOR_YEARS.forEach(({ year, sponsors }) => {
-    const tiles = sponsors.map((sponsor, index) => {
+    const event = EVENTS.find((item) => item.year === year);
+    const theme = event ? event.theme.split(':')[0].trim() : `TEDxKI ${year}`;
+    const cells = sponsors.map((sponsor, index) => {
       const logo = sponsorLogo(sponsor, index);
       return el('li', {}, sponsor.url
-        ? el('a', { class: 'logo-tile', href: sponsor.url, target: '_blank', rel: 'noopener', 'aria-label': sponsor.name }, logo)
-        : el('div', { class: 'logo-tile' }, logo));
+        ? el('a', { class: 'logo-cell', href: sponsor.url, target: '_blank', rel: 'noopener', 'aria-label': sponsor.name }, logo)
+        : el('div', { class: 'logo-cell' }, logo));
     });
 
-    root.append(el('section', {}, el('h3', { class: 'sponsor-group__title', text: `${year} sponsors` }), el('ul', { class: 'logo-grid' }, tiles)));
+    root.append(el(
+      'section',
+      { class: 'sponsor-group' },
+      el(
+        'div',
+        { class: 'section-head' },
+        title('h2', 'Our partners', `in ${year}`),
+        el('p', { class: 'section-head__note', text: `The organisations that made ${theme} possible.` }),
+      ),
+      el('ul', { class: 'logo-grid' }, cells),
+    ));
   });
 }
 
-/* Sponsors: a guest films the stage, and each sponsor appears on the big screen and on the phone */
-
-function quadTransform(width, height, [p0, p1, p2, p3]) {
-  const [x0, y0] = p0;
-  const [x1, y1] = p1;
-  const [x2, y2] = p2;
-  const [x3, y3] = p3;
-  const sx = x0 - x1 + x2 - x3;
-  const sy = y0 - y1 + y2 - y3;
-  const det = (x1 - x2) * (y3 - y2) - (x3 - x2) * (y1 - y2);
-  const g = (sx * (y3 - y2) - (x3 - x2) * sy) / det;
-  const h = ((x1 - x2) * sy - sx * (y1 - y2)) / det;
-  const a = x1 - x0 + g * x1;
-  const b = x3 - x0 + h * x3;
-  const d = y1 - y0 + g * y1;
-  const e = y3 - y0 + h * y3;
-  return `matrix3d(${a / width}, ${d / width}, 0, ${g / width}, ${b / height}, ${e / height}, 0, ${h / height}, 0, 0, 1, 0, ${x0}, ${y0}, 0, 1)`;
-}
-
-function createSponsorStage(root, sponsors, options) {
-  const scene = root.querySelector('.sponsor-stage__scene');
-  const screens = [...root.querySelectorAll('[data-screen]')];
-  const phone = root.querySelector('[data-screen="phone"]');
-  const room = root.querySelector('[data-screen="room"]');
-  const name = root.querySelector('[data-stage-name]');
-  const toggle = root.querySelector('[data-stage-toggle]');
-  let index = 0;
+function createCarousel(root, sponsors, options) {
+  const track = root.querySelector('[data-carousel-track]');
+  const prev = root.querySelector('[data-carousel-prev]');
+  const next = root.querySelector('[data-carousel-next]');
+  const toggle = root.querySelector('[data-carousel-toggle]');
   let timer = null;
   let visible = false;
   let paused = false;
+  let holding = false;
 
-  function fit() {
-    const { width, height } = scene.getBoundingClientRect();
-    const corners = options.phoneQuad.map(([x, y]) => [(x / 100) * width, (y / 100) * height]);
-    phone.style.transform = quadTransform(phone.offsetWidth, phone.offsetHeight, corners);
-    room.style.setProperty('--blur', `${Math.max(3, width * 0.0065)}px`);
-  }
+  track.replaceChildren(...sponsors.map((sponsor, index) => {
+    const logo = el('div', { class: 'carousel__logo' }, sponsorLogo(sponsor, index, ''));
+    const name = el('span', { class: 'carousel__name' }, el('span', { text: sponsor.name }), sponsor.url && icon('arrow'));
+    const card = sponsor.url
+      ? el('a', { class: 'carousel__card', href: sponsor.url, target: '_blank', rel: 'noopener' }, logo, name)
+      : el('div', { class: 'carousel__card' }, logo, name);
+    return el('li', { class: 'carousel__slide', 'aria-roledescription': 'slide', 'aria-label': `${index + 1} of ${sponsors.length}` }, card);
+  }));
 
-  function show(next, animate) {
-    const sponsor = sponsors[next];
-    const timing = { duration: options.slideMs, easing: 'cubic-bezier(0.76, 0, 0.24, 1)' };
-    name.textContent = `Thank you, ${sponsor.name}`;
+  const step = () => {
+    const slide = track.firstElementChild;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    return slide ? slide.getBoundingClientRect().width + gap : track.clientWidth;
+  };
+  const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+  const atStart = () => track.scrollLeft <= 4;
 
-    screens.forEach((screen) => {
-      const current = screen.querySelector('.sponsor-stage__logo:not(.is-leaving)');
-      const logo = el('img', { class: 'sponsor-stage__logo', src: sponsor.logo, alt: '' });
-      screen.append(logo);
-      if (!current) return;
-      if (!animate) {
-        current.remove();
-        return;
-      }
-      current.classList.add('is-leaving');
-      logo.animate([{ transform: 'translateX(18%)', opacity: 0 }, { transform: 'none', opacity: 1 }], timing);
-      current.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateX(-18%)', opacity: 0 }], { ...timing, fill: 'forwards' })
-        .onfinish = () => current.remove();
-    });
-  }
-
-  function advance() {
-    index = (index + 1) % sponsors.length;
-    show(index, true);
+  function go(direction) {
+    if (direction > 0 && atEnd()) track.scrollTo({ left: 0 });
+    else if (direction < 0 && atStart()) track.scrollTo({ left: track.scrollWidth });
+    else track.scrollBy({ left: direction * step() });
   }
 
   function update() {
-    const run = visible && !paused && !document.hidden && !reducedMotion.matches;
-    if (run && !timer) timer = setInterval(advance, options.intervalMs);
+    const run = visible && !paused && !holding && !document.hidden && !reducedMotion.matches;
+    if (run && !timer) timer = setInterval(() => go(1), options.intervalMs);
     if (!run && timer) {
       clearInterval(timer);
       timer = null;
     }
   }
 
-  toggle.hidden = reducedMotion.matches;
+  function restart() {
+    clearInterval(timer);
+    timer = null;
+    update();
+  }
+
+  prev.addEventListener('click', () => {
+    go(-1);
+    restart();
+  });
+  next.addEventListener('click', () => {
+    go(1);
+    restart();
+  });
   toggle.addEventListener('click', () => {
     paused = !paused;
     toggle.setAttribute('aria-pressed', String(paused));
-    toggle.querySelector('span').textContent = paused ? 'Play' : 'Pause';
     update();
   });
 
-  new ResizeObserver(fit).observe(scene);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+  root.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    holding = true;
     update();
-  }).observe(root);
-  document.addEventListener('visibilitychange', update);
+  });
+  root.addEventListener('pointerleave', () => {
+    holding = false;
+    update();
+  });
+  track.addEventListener('focusin', () => {
+    holding = true;
+    update();
+  });
+  track.addEventListener('focusout', (event) => {
+    if (track.contains(event.relatedTarget)) return;
+    holding = false;
+    update();
+  });
+  track.addEventListener('touchstart', restart, { passive: true });
+
+  toggle.hidden = reducedMotion.matches;
   reducedMotion.addEventListener('change', () => {
     toggle.hidden = reducedMotion.matches;
     update();
   });
-
-  sponsors.forEach((sponsor) => {
-    new Image().src = sponsor.logo;
-  });
-  show(index, false);
-  fit();
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }, { threshold: 0.25 }).observe(track);
+  document.addEventListener('visibilitychange', update);
 }
 
 function initSponsors() {
   renderTiers();
   renderSponsorGroups();
 
-  const stage = document.querySelector('[data-sponsor-stage]');
-  const sponsors = SPONSORS.filter((sponsor) => sponsor.logo);
-  if (stage && sponsors.length) createSponsorStage(stage, sponsors, STAGE_OPTIONS);
+  const carousel = document.querySelector('[data-carousel]');
+  if (carousel && SPONSORS.length) {
+    carousel.setAttribute('aria-label', `Our ${SPONSOR_YEARS[0].year} partners`);
+    createCarousel(carousel, SPONSORS, CAROUSEL_OPTIONS);
+  }
 }
 
 /* Contact forms */
@@ -1201,7 +1429,7 @@ function initForms() {
     createUpload(form);
     form.addEventListener('submit', (event) => submitForm(event, form));
   });
-  loadCaptcha(() => forms.forEach((form) => !form.hidden && renderCaptcha(form)));
+  loadCaptcha(() => forms.forEach((form) => !form.hidden && form.offsetParent && renderCaptcha(form)));
 }
 
 /* Attachments */
@@ -1270,17 +1498,20 @@ function createUpload(form) {
 
 function loadCaptcha(onReady) {
   if (!TURNSTILE_SITE_KEY) return;
-  window.onCaptchaReady = onReady;
+  window.onCaptchaReady = () => {
+    onReady();
+    document.dispatchEvent(new Event('captchaready'));
+  };
   document.head.append(el('script', {
     src: 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onCaptchaReady',
     async: true,
   }));
 }
 
-function renderCaptcha(form) {
+function renderCaptcha(form, extra = {}) {
   if (!window.turnstile || form.captchaId !== undefined) return;
   const slot = form.querySelector('[data-turnstile]');
-  form.captchaId = window.turnstile.render(slot, { sitekey: TURNSTILE_SITE_KEY, theme: 'light', size: 'flexible' });
+  form.captchaId = window.turnstile.render(slot, { sitekey: TURNSTILE_SITE_KEY, theme: 'light', size: 'flexible', ...extra });
 }
 
 function resetCaptcha(form) {
@@ -1354,7 +1585,113 @@ async function submitForm(event, form) {
   }
 }
 
-/* Counters and footer */
+/* Newsletter: sign-ups go through the same form Worker as an email to the team */
+
+function initNewsletter() {
+  const form = document.querySelector('[data-newsletter]');
+  if (!form) return;
+  const input = form.querySelector('input[type="email"]');
+  const status = document.querySelector('[data-newsletter-status]');
+  const button = form.querySelector('[type="submit"]');
+  let waiting = false;
+  let token = '';
+
+  const say = (type, content) => {
+    status.className = `newsletter__status is-${type}`;
+    status.replaceChildren(...[].concat(content));
+    status.hidden = false;
+  };
+
+  const prepareCaptcha = () => renderCaptcha(form, {
+    theme: 'dark',
+    appearance: 'interaction-only',
+    callback: (value) => {
+      token = value;
+      if (!waiting) return;
+      waiting = false;
+      send();
+    },
+    'expired-callback': () => {
+      token = '';
+    },
+  });
+
+  async function send() {
+    const body = new FormData(form);
+    if (body.get('_honey')) return;
+    body.delete('_honey');
+    if (token) body.set('cf-turnstile-response', token);
+    const email = input.value.trim();
+    body.set('email', email);
+    body.set('name', 'Newsletter signup');
+    body.set('message', `Please add ${email} to the TEDxKI newsletter.`);
+    body.set('team', NEWSLETTER.team);
+    body.set('form', 'newsletter');
+    body.set('subject', `Newsletter signup from ${email}`);
+    body.set('consent', 'Yes');
+
+    button.disabled = true;
+    say('info', 'Signing you up…');
+
+    try {
+      if (!FORM_ENDPOINT) throw new Error('No form endpoint set');
+      const response = await fetch(FORM_ENDPOINT, { method: 'POST', body, headers: { Accept: 'application/json' } });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.ok) throw new Error(result.error || 'Not sent');
+      form.reset();
+      say('success', 'Thank you! You are on the list.');
+    } catch (error) {
+      console.warn('Newsletter:', error.message);
+      const mail = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Newsletter signup')}&body=${encodeURIComponent(`Please add ${email} to the TEDxKI newsletter.`)}`;
+      say('error', ['We could not sign you up right now. ', el('a', { class: 'text-link', href: mail }, 'Email us instead'), '.']);
+    } finally {
+      token = '';
+      resetCaptcha(form);
+      button.disabled = false;
+    }
+  }
+
+  form.addEventListener('focusin', prepareCaptcha);
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const valid = input.checkValidity() && input.value.trim() !== '';
+    input.setAttribute('aria-invalid', String(!valid));
+    if (!valid) {
+      say('error', 'Please enter a valid email address.');
+      input.focus();
+      return;
+    }
+
+    if (TURNSTILE_SITE_KEY) {
+      prepareCaptcha();
+      if (!token && window.turnstile && form.captchaId !== undefined) token = window.turnstile.getResponse(form.captchaId) || '';
+      if (!token) {
+        // Wait for the spam check to finish; send anyway after a few seconds so nobody is stuck.
+        waiting = true;
+        say('info', 'One moment…');
+        setTimeout(() => {
+          if (!waiting) return;
+          waiting = false;
+          send();
+        }, 8000);
+        return;
+      }
+    }
+    send();
+  });
+
+  document.addEventListener('captchaready', () => {
+    if (waiting || form.contains(document.activeElement)) prepareCaptcha();
+  });
+
+  document.querySelectorAll('[data-notify]').forEach((link) => link.addEventListener('click', (event) => {
+    event.preventDefault();
+    form.closest('.newsletter').scrollIntoView({ block: 'center' });
+    input.focus({ preventScroll: true });
+  }));
+}
+
+/* Volunteering */
 
 function initVolunteering() {
   const dialog = document.querySelector('#volunteer-dialog');
@@ -1374,37 +1711,15 @@ function initVolunteering() {
     });
   });
 
+  document.querySelectorAll('[data-volunteer-cta]').forEach((link) => {
+    if (!VOLUNTEERING.formUrl) return;
+    link.href = VOLUNTEERING.formUrl;
+    link.querySelector('span').textContent = 'Apply to volunteer';
+  });
+
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
   });
-}
-
-function initCounters() {
-  const counters = document.querySelectorAll('[data-count]');
-  if (!counters.length || reducedMotion.matches) return;
-
-  const format = new Intl.NumberFormat('en-US');
-  const write = (element, value) => {
-    element.textContent = `${format.format(Math.round(value))}${element.dataset.suffix || ''}`;
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      observer.unobserve(entry.target);
-      const target = Number(entry.target.dataset.count);
-      const start = performance.now();
-
-      const tick = (now) => {
-        const progress = Math.min((now - start) / COUNTER_OPTIONS.duration, 1);
-        write(entry.target, target * (1 - Math.pow(1 - progress, 3)));
-        if (progress < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    });
-  }, { threshold: COUNTER_OPTIONS.threshold });
-
-  counters.forEach((counter) => observer.observe(counter));
 }
 
 function setCurrentYear() {
@@ -1414,14 +1729,19 @@ function setCurrentYear() {
   });
 }
 
+initArt();
 initHeader();
 initNavigation();
 initForms();
+initNewsletter();
 initVolunteering();
 initHero();
+initReels();
+initSlideIn();
+initCounters();
+initCountdown();
 initEvents();
 initTeam();
-initCounters();
+initSponsors();
 setCurrentYear();
 initRouter();
-(document.fonts ? document.fonts.ready : Promise.resolve()).then(initSponsors);

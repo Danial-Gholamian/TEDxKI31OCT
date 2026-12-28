@@ -6,15 +6,15 @@
   <meta name="description" content="TEDxKI is an independently organized TEDx event at Karolinska Institutet in Solna, Stockholm.">
   <meta name="theme-color" content="#000000">
   <title>TEDxKI</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="style.css?v=2026-12-12">
-  <script src="script.js?v=2026-12-12" defer></script>
+  <link rel="icon" type="image/webp" href="images/favicon/favicon.webp">
+  <link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=2026-12-28">
+  <script src="script.js?v=2026-12-28" defer></script>
 </head>
 <body>
   <svg class="sprite" aria-hidden="true">
     <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
     <symbol id="icon-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
     <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></symbol>
     <symbol id="icon-mail" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m3 7 9 6 9-6"/></symbol>
@@ -35,7 +35,7 @@
   <header class="header" data-header>
     <div class="container header__inner">
       <a class="logo" href="#home" aria-label="TEDxKI home">
-        <span class="logo__tedx">TEDx</span><span class="logo__name">KI</span>
+        <span class="logo__tedx">TED<span class="logo__x">x</span></span><span class="logo__name">KI</span>
       </a>
 
       <nav class="nav" id="main-nav" aria-label="Main navigation" data-nav>
@@ -46,7 +46,10 @@
           <li><a class="nav__link" href="#sponsors">Sponsors</a></li>
           <li><a class="nav__link" href="#contact">Contact</a></li>
         </ul>
-        <a class="btn btn--primary nav__cta" href="#events">Get tickets</a>
+        <a class="btn btn--primary btn--small nav__cta" href="#next-event">
+          <span>Get tickets</span>
+          <span class="btn__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+        </a>
       </nav>
 
       <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" data-burger>
@@ -61,115 +64,202 @@
 
     <!-- HOME -->
     <section class="page" data-page="home" data-title="TEDxKI">
-      <section class="hero">
-        <div class="intro" data-intro>
-          <div class="intro__pin" data-intro-pin>
-            <div class="container intro__stage">
-              <h1 class="intro__brand" tabindex="-1">
-                <span class="logo__tedx">TEDx</span><span class="logo__name">KI</span>
-              </h1>
-              <p class="intro__tagline" data-intro-words>Ideas change everything.</p>
-              <div class="intro__actions" data-intro-actions>
-                <a class="btn btn--primary" href="#events">
-                  Explore events
-                  <svg class="icon"><use href="#icon-arrow"></use></svg>
-                </a>
-                <a class="btn btn--ghost" href="#contact">Get involved</a>
-              </div>
+
+      <div class="intro" data-intro>
+        <div class="intro__pin" data-intro-pin>
+          <!-- Background video: videos/homepage_video.mp4 (to swap it, replace that file or change src below) -->
+          <video class="intro__video" muted loop playsinline disablepictureinpicture preload="none" poster="images/hero/tedxki-letters.webp" aria-hidden="true" data-intro-video>
+            <source src="videos/homepage_video.mp4" type="video/mp4">
+          </video>
+          <div class="intro__shade" aria-hidden="true"></div>
+          <div class="container intro__stage">
+            <h1 class="intro__brand" tabindex="-1">
+              <span class="logo__tedx">TED<span class="logo__x">x</span></span><span class="logo__name">KI</span>
+            </h1>
+            <p class="intro__tagline" data-intro-words>Ideas change everything.</p>
+            <div class="intro__actions" data-intro-actions>
+              <a class="btn btn--primary" href="#events">
+                <span>Explore events</span>
+                <span class="btn__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+              </a>
+              <a class="btn btn--outline" href="#contact">
+                <span>Get involved</span>
+                <span class="btn__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+              </a>
             </div>
-            <p class="intro__cue" aria-hidden="true">Scroll</p>
           </div>
+          <p class="intro__cue" aria-hidden="true">Scroll</p>
         </div>
+      </div>
 
-        <div class="container">
-          <div class="hero__mosaic">
-            <div class="mosaic" role="group" aria-label="Photos from TEDxKI events" data-mosaic></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section--light">
+      <section class="section section--light about">
         <div class="container split">
           <div class="split__head">
             <p class="eyebrow">About TEDxKI</p>
-            <h2 class="section__title">A stage for ideas from Karolinska Institutet</h2>
+            <h2 class="title title--flush">
+              <span class="title__light">A stage for ideas</span>
+              <span class="title__bold">at Karolinska Institutet<span class="title__dot">.</span></span>
+            </h2>
           </div>
           <div class="split__body">
-            <p class="section__text">A student-led program bringing together the Karolinska Institutet community and beyond to explore ideas at the intersection of health, science and society.</p>
-            <p class="section__text">Since 2021, TEDxKI has brought together students, researchers, entrepreneurs, artists and change makers. We aim to spark curiosity, inspire dialogue, and drive innovation and societal engagement.</p>
+            <p class="lead">TEDxKI is a student-led initiative bringing together the Karolinska Institutet community and beyond to explore ideas at the intersection of health, science, technology and society.</p>
+            <p class="body-text">Since 2021, we have connected students, researchers, entrepreneurs, artists, performers and changemakers to share perspectives and challenge the way we think. Through inspiring talks, creative experiences and meaningful encounters, we aim to spark curiosity, encourage dialogue, and inspire innovation and positive societal change.</p>
             <div class="actions">
-              <a class="btn btn--primary" href="#events">
-                Watch past talks
-                <svg class="icon"><use href="#icon-arrow"></use></svg>
+              <a class="btn btn--dark" href="#events">
+                <span>Watch past talks</span>
+                <span class="btn__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
               </a>
-              <a class="btn btn--ghost" href="#team">Meet the team</a>
+              <a class="btn btn--outline" href="#team"><span>Meet the team</span></a>
             </div>
           </div>
         </div>
+        <div class="marquee marquee--photos" role="group" aria-label="Photos from TEDxKI events" data-photo-reel></div>
       </section>
 
-      <section class="section">
-        <div class="container split">
-          <div class="split__head">
-            <p class="eyebrow">What is TEDx?</p>
-            <h2 class="section__title">x = independently organized TED event</h2>
-          </div>
-          <div class="split__body">
-            <p class="section__text">In the spirit of discovering and spreading ideas, TED has created a program called <a class="text-link" href="https://www.ted.com/tedx" target="_blank" rel="noopener">TEDx</a>. TEDx is a program of local, self-organized events that bring people together to share a TED-like experience. Our event is called TEDxKI, where x = independently organized TED event. At our TEDxKI event, TED Talks video and live speakers will combine to spark deep discussion and connection in a small group. Speakers never pay to join a TEDx event. Consideration, speaker coaching and event participation along with attendance are all provided free of charge. The TED Conference provides general guidance for the TEDx program, but individual TEDx events, including ours, are self-organized.</p>
-          </div>
-        </div>
-      </section>
+      <section class="community" data-slide-in>
+        <h2 class="community__banner" data-slide-in-text>
+          <span class="community__line community__line--one">One community.</span>
+          <span class="community__line community__line--two">Many perspectives.</span>
+        </h2>
 
-      <section class="section section--light">
-        <div class="container">
-          <div class="section__header">
-            <p class="eyebrow">In numbers</p>
-            <h2 class="section__title">TEDxKI so far</h2>
-            <p class="section__text">Since 2021, built by students and volunteers.</p>
+        <div class="container numbers">
+          <div class="section-head">
+            <div class="section-head__title">
+              <p class="eyebrow">In numbers</p>
+              <h2 class="title">
+                <span class="title__light">TEDxKI</span>
+                <span class="title__bold">so far<span class="title__dot">.</span></span>
+              </h2>
+            </div>
+            <p class="section-head__note">Since 2021, built by students and volunteers, mostly on the stage of Aula Medica.</p>
           </div>
 
-          <ul class="tiles">
-            <li class="tile"><span class="tile__value" data-count="6">6</span><span class="tile__label">Past events</span></li>
-            <li class="tile"><span class="tile__value" data-count="400" data-suffix="+">400+</span><span class="tile__label">Attendees per event</span></li>
-            <li class="tile"><span class="tile__value" data-count="7">7</span><span class="tile__label">Inspiring speakers per event</span></li>
-            <li class="tile"><span class="tile__value" data-count="1" data-suffix="M+">1M+</span><span class="tile__label">Views on YouTube</span></li>
-            <li class="tile"><span class="tile__value" data-count="50" data-suffix="+">50+</span><span class="tile__label">Student volunteers</span></li>
+          <ul class="stats">
+            <li class="stat"><span class="stat__value" data-count="6">6</span><span class="stat__label">editions since 2021</span></li>
+            <li class="stat"><span class="stat__value" data-count="400" data-suffix="+">400+</span><span class="stat__label">guests every edition</span></li>
+            <li class="stat"><span class="stat__value" data-count="40" data-suffix="+">40+</span><span class="stat__label">talks on the TEDxKI stage</span></li>
+            <li class="stat"><span class="stat__value" data-count="1" data-suffix="M+">1M+</span><span class="stat__label">views on YouTube</span></li>
+            <li class="stat"><span class="stat__value" data-count="50" data-suffix="+">50+</span><span class="stat__label">student volunteers a year</span></li>
           </ul>
         </div>
+
+        <figure class="aula">
+          <div class="aula__drawing" data-art="aula"></div>
+          <figcaption class="aula__caption">Aula Medica · Karolinska Institutet</figcaption>
+        </figure>
       </section>
 
-      <section class="section">
-        <div class="container feature">
-          <div class="feature__media">
-            <img src="images/hero/tedxki-letters.webp" alt="The TEDxKI letters on stage" loading="lazy">
-          </div>
-          <div class="feature__body">
-            <p class="eyebrow">Latest event · 18 April 2026</p>
-            <h2 class="section__title">Momentum: Ideas in Motion</h2>
-            <p class="section__text">The invisible force that turns sparks into revolutions, ideas into action and individuals into movements. Six speakers and three performances at Medicinska Föreningen Aula.</p>
+      <section class="section section--paper next" data-section="next-event">
+        <div class="container next__grid">
+          <div class="next__body">
+            <p class="eyebrow">Next event · TEDxKI 2027</p>
+            <h2 class="next__title">PARADO<span class="next__x">X</span></h2>
+            <p class="next__subtitle">The beauty of contradiction</p>
+            <p class="body-text next__text">Opposing truths coexist across science, AI, technology and society. By embracing complexity rather than avoiding it, we open the door to new ideas.</p>
+            <dl class="next__facts">
+              <div><dt>Date</dt><dd>17 April 2027</dd></div>
+              <div><dt>Venue</dt><dd>Karolinska Institutet, Solna</dd></div>
+              <div data-countdown-wrap><dt>Countdown</dt><dd data-countdown="2027-04-17">–</dd></div>
+            </dl>
             <div class="actions">
-              <a class="btn btn--primary" href="#events">
-                See the talks
-                <svg class="icon"><use href="#icon-arrow"></use></svg>
+              <a class="btn btn--primary" href="#newsletter" data-notify>
+                <span>Notify me for tickets</span>
+                <span class="btn__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
               </a>
+              <a class="btn btn--outline" href="#apply-to-speak"><span>Apply to speak</span></a>
             </div>
           </div>
+          <!-- PARADOX visual: to use the Canva image instead, replace the div below with <img src="images/paradox.webp" alt=""> -->
+          <figure class="next__visual">
+            <div class="next__art" data-art="paradox"></div>
+          </figure>
         </div>
       </section>
 
-      <section class="section section--red">
-        <div class="container banner">
-          <p class="eyebrow">Get involved</p>
-          <h2 class="section__title">Help us bring the next stage to life</h2>
-          <p class="section__text">Join the team, suggest a speaker or partner with us for the next edition.</p>
-          <div class="actions actions--center">
-            <a class="btn btn--light" href="#contact">
-              Contact us
-              <svg class="icon"><use href="#icon-arrow"></use></svg>
-            </a>
-            <a class="btn btn--outline" href="#become-a-sponsor">Become a sponsor</a>
+      <section class="section latest">
+        <div class="container latest__grid">
+          <div class="latest__body">
+            <p class="eyebrow">Latest event · 18 April 2026</p>
+            <h2 class="title">
+              <span class="title__bold">Momentum<span class="title__dot">:</span></span>
+              <span class="title__light">ideas in motion.</span>
+            </h2>
+            <p class="body-text">Momentum is more than just a concept in physics, it is the invisible force that drives change, innovation and movement forward. Six different takes on this theme, ranging from personal stories to sports to activism, these talks will leave you feeling inspired and reflecting on your momentum.</p>
+            <ul class="mini-stats">
+              <li><strong>6</strong><span>speakers</span></li>
+              <li><strong>3</strong><span>performances</span></li>
+              <li><strong>1</strong><span>Medicinska Föreningen Aula</span></li>
+            </ul>
+            <div class="actions">
+              <a class="btn btn--outline" href="#events"><span>See the 2026 talks</span></a>
+            </div>
           </div>
+          <!-- Newton's cradle visual: to use the Canva image instead, replace the div below with <img src="images/momentum.webp" alt=""> -->
+          <figure class="latest__visual">
+            <div class="latest__art" data-art="cradle"></div>
+          </figure>
         </div>
+      </section>
+
+      <section class="section section--red involve">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head__title">
+              <p class="eyebrow">Get involved</p>
+              <h2 class="title">
+                <span class="title__light">Help us bring</span>
+                <span class="title__bold">the next stage to life<span class="title__dot">.</span></span>
+              </h2>
+            </div>
+            <p class="section-head__note">TEDxKI only happens because people give their time, their ideas and their support. Pick your way in.</p>
+          </div>
+
+          <ol class="ways">
+            <li>
+              <a class="way" href="#team" data-volunteer>
+                <span class="way__num">01</span>
+                <span class="way__name">Volunteer</span>
+                <span class="way__text">Five teams plan each edition: Executive, Speaker, Marketing, Finance and Logistics.<span class="way__cta">Applications open soon <span aria-hidden="true">→</span></span></span>
+                <span class="way__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="way" href="#apply-to-speak">
+                <span class="way__num">02</span>
+                <span class="way__name">Apply to speak</span>
+                <span class="way__text">Have an idea worth sharing? The speaker team reads every application.<span class="way__cta">Send your idea <span aria-hidden="true">→</span></span></span>
+                <span class="way__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="way" href="#sponsor-levels">
+                <span class="way__num">03</span>
+                <span class="way__name">Become a sponsor</span>
+                <span class="way__text">Three support levels. Sponsors never influence the programme.<span class="way__cta">See the levels <span aria-hidden="true">→</span></span></span>
+                <span class="way__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="way" href="#team">
+                <span class="way__num">04</span>
+                <span class="way__name">Meet the team</span>
+                <span class="way__text">Fifty-plus students from across KI, team by team.<span class="way__cta">The people <span aria-hidden="true">→</span></span></span>
+                <span class="way__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+              </a>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section section--light partners-strip">
+        <div class="container section-head">
+          <h2 class="title">
+            <span class="title__light">Made possible</span>
+            <span class="title__bold">by our partners<span class="title__dot">.</span></span>
+          </h2>
+          <a class="btn btn--outline" href="#become-a-sponsor"><span>Become a sponsor</span></a>
+        </div>
+        <div class="marquee marquee--logos" role="group" aria-label="Our partners" data-logo-reel></div>
       </section>
     </section>
 
@@ -178,7 +268,10 @@
       <header class="page-hero">
         <div class="container page-hero__inner">
           <p class="eyebrow">Events</p>
-          <h1 class="page-hero__title" tabindex="-1">Every edition, every talk</h1>
+          <h1 class="title title--hero" tabindex="-1">
+            <span class="title__light">Every edition,</span>
+            <span class="title__bold">every talk<span class="title__dot">.</span></span>
+          </h1>
           <p class="page-hero__text">Pick a year to see its theme, the talks, the speakers behind them, and the hosts and performers who shared the stage.</p>
         </div>
       </header>
@@ -193,29 +286,36 @@
 
     <!-- TEAM -->
     <section class="page" data-page="team" data-title="Team · TEDxKI" hidden>
-      <header class="page-hero">
-        <div class="container page-hero__inner">
+      <header class="photo-hero team-hero">
+        <img class="photo-hero__photo team-hero__photo" alt="" data-team-photo hidden>
+        <div class="container photo-hero__inner">
           <p class="eyebrow">Team</p>
-          <h1 class="page-hero__title" tabindex="-1">The people behind TEDxKI</h1>
-          <p class="page-hero__text">Each year five groups plan the event together: Executive, Speaker, Marketing, Finance and Logistics.</p>
+          <h1 class="title title--hero" tabindex="-1">
+            <span class="title__light">The people</span>
+            <span class="title__bold">behind TEDxKI<span class="title__dot">.</span></span>
+          </h1>
+          <p class="photo-hero__text">This event would not be possible without the hard work of our teams, across five different aspects - the executive board, speaker, marketing, finance and logistics teams. Together, they focus on everything from finding our speakers to publicising the event, designing the stage and locating our sponsors.</p>
+          <div class="year-tabs year-tabs--hero" role="tablist" aria-label="Team year" data-tabs="team"></div>
         </div>
       </header>
 
-      <section class="section section--tight">
+      <section class="section section--light section--tight">
         <div class="container">
-          <div class="year-tabs" role="tablist" aria-label="Team year" data-tabs="team"></div>
           <div data-tab-panel="team"></div>
         </div>
       </section>
 
-      <section class="section section--red">
-        <div class="container banner">
-          <h2 class="section__title">Want to join the team?</h2>
-          <p class="section__text">We look for volunteers in every group before each edition.</p>
-          <div class="actions actions--center">
-            <a class="btn btn--light" href="#team" data-volunteer>
-              Become a volunteer
-              <svg class="icon"><use href="#icon-arrow"></use></svg>
+      <section class="section section--red cta-band">
+        <div class="container cta-band__inner">
+          <h2 class="title">
+            <span class="title__light">Want to join</span>
+            <span class="title__bold">the team<span class="title__dot">.</span></span>
+          </h2>
+          <div class="cta-band__body">
+            <p>We look for volunteers in every group before each edition. Applications for TEDxKI 2027 open soon.</p>
+            <a class="btn btn--dark" href="https://www.instagram.com/tedxki/" target="_blank" rel="noopener" data-volunteer-cta>
+              <span>Follow us for the call</span>
+              <span class="btn__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
             </a>
           </div>
         </div>
@@ -224,58 +324,102 @@
 
     <!-- SPONSORS -->
     <section class="page" data-page="sponsors" data-title="Sponsors · TEDxKI" hidden>
-      <header class="page-hero">
-        <div class="container page-hero__inner">
+      <header class="photo-hero sponsor-hero">
+        <img class="photo-hero__photo sponsor-hero__photo" src="images/sponsors-stage.webp" alt="">
+        <div class="container photo-hero__inner">
           <p class="eyebrow">Sponsors</p>
-          <h1 class="page-hero__title" tabindex="-1">
-            <span class="logo-inline"><span class="logo__tedx">TEDx</span><span class="logo__name">KI</span></span>
-            is made possible by our sponsors
+          <h1 class="title title--hero" tabindex="-1">
+            <span class="title__light">Made possible</span>
+            <span class="title__bold">by our partners<span class="title__dot">.</span></span>
           </h1>
+          <p class="photo-hero__text">Every edition of TEDxKI is built with organisations that believe ideas deserve a stage.</p>
           <div class="actions">
             <a class="btn btn--primary" href="#become-a-sponsor">
-              Talk to the sponsor team
-              <svg class="icon"><use href="#icon-arrow"></use></svg>
+              <span>Talk to the sponsor team</span>
+              <span class="btn__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
             </a>
           </div>
         </div>
       </header>
 
-      <div class="sponsor-stage" data-sponsor-stage>
-        <div class="sponsor-stage__scene">
-          <img class="sponsor-stage__photo" src="images/sponsors-stage.webp" alt="A guest filming the TEDxKI stage with a phone">
-          <div class="sponsor-stage__screen sponsor-stage__screen--room" data-screen="room" aria-hidden="true"></div>
-          <div class="sponsor-stage__screen sponsor-stage__screen--phone" data-screen="phone" aria-hidden="true"></div>
-        </div>
-        <div class="container sponsor-stage__bar">
-          <p class="sponsor-stage__note" aria-live="polite" data-stage-name></p>
-          <button class="sponsor-stage__toggle" type="button" aria-pressed="false" data-stage-toggle>
-            <svg class="icon sponsor-stage__icon-pause" aria-hidden="true"><use href="#icon-pause"></use></svg>
-            <svg class="icon sponsor-stage__icon-play" aria-hidden="true"><use href="#icon-play"></use></svg>
-            <span>Pause</span>
-          </button>
-        </div>
-      </div>
-
-      <section class="section">
+      <section class="section section--light section--tight carousel-band">
         <div class="container">
-          <div class="section__header">
-            <p class="eyebrow">Support levels</p>
-            <h2 class="section__title">Three ways to support the stage</h2>
-            <p class="section__text">Enhance your visibility and engagement at TEDxKI. TEDxKI retains full editorial independence: sponsors do not choose, approve or influence speakers or programme content, and cannot take part in the programme as speakers.</p>
+          <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Our 2026 partners" data-carousel>
+            <div class="carousel__bar">
+              <p class="eyebrow" data-carousel-title>Thank you to our partners</p>
+              <div class="carousel__controls">
+                <button class="round-btn" type="button" aria-label="Previous partner" data-carousel-prev><svg class="icon" aria-hidden="true"><use href="#icon-arrow-left"></use></svg></button>
+                <button class="round-btn carousel__toggle" type="button" aria-pressed="false" aria-label="Pause the carousel" data-carousel-toggle>
+                  <svg class="icon carousel__icon-pause" aria-hidden="true"><use href="#icon-pause"></use></svg>
+                  <svg class="icon carousel__icon-play" aria-hidden="true"><use href="#icon-play"></use></svg>
+                </button>
+                <button class="round-btn" type="button" aria-label="Next partner" data-carousel-next><svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></button>
+              </div>
+            </div>
+            <ul class="carousel__track" data-carousel-track></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--paper why">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head__title">
+              <p class="eyebrow">Why partner</p>
+              <h2 class="title">
+                <span class="title__light">A platform for</span>
+                <span class="title__bold">societal engagement<span class="title__dot">.</span></span>
+              </h2>
+            </div>
+            <p class="section-head__note">400+ guests each edition, over a million views online, and a community that spans KI and beyond.</p>
+          </div>
+          <ul class="why__cards">
+            <li class="photo-card">
+              <img src="images/hero/lights-out-stage.webp" alt="" loading="lazy" width="1600" height="1066">
+              <div class="photo-card__body">
+                <span class="photo-card__num">01</span>
+                <h3 class="photo-card__title">Visibility</h3>
+                <p>Showcase your brand across our event, social media, and in front of a curious audience.</p>
+              </div>
+            </li>
+            <li class="photo-card">
+              <img src="images/hero/lights-out-audience.webp" alt="" loading="lazy" width="1600" height="1066">
+              <div class="photo-card__body">
+                <span class="photo-card__num">02</span>
+                <h3 class="photo-card__title">Impact</h3>
+                <p>Become part of a community that drives dialogue and societal engagement.</p>
+              </div>
+            </li>
+            <li class="photo-card">
+              <img src="images/hero/foyer.webp" alt="" loading="lazy" width="1600" height="1067">
+              <div class="photo-card__body">
+                <span class="photo-card__num">03</span>
+                <h3 class="photo-card__title">Networking</h3>
+                <p>Explore opportunities to collaborate, network and engage with new perspectives.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" data-section="sponsor-levels">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head__title">
+              <p class="eyebrow">Support levels</p>
+              <h2 class="title">
+                <span class="title__light">Three ways</span>
+                <span class="title__bold">to support the stage<span class="title__dot">.</span></span>
+              </h2>
+            </div>
+            <p class="section-head__note">TEDxKI retains full editorial independence: sponsors do not choose, approve or influence speakers or programme content, and cannot take part in the programme as speakers.</p>
           </div>
           <div class="tiers" data-tiers></div>
         </div>
       </section>
 
       <section class="section section--light">
-        <div class="container">
-          <div class="section__header">
-            <p class="eyebrow">Thank you</p>
-            <h2 class="section__title">Our sponsors and partners</h2>
-            <p class="section__text">The organisations that made each edition possible.</p>
-          </div>
-          <div class="sponsor-groups" data-sponsor-groups></div>
-        </div>
+        <div class="container sponsor-groups" data-sponsor-groups></div>
       </section>
     </section>
 
@@ -284,7 +428,10 @@
       <header class="page-hero">
         <div class="container page-hero__inner">
           <p class="eyebrow">Contact</p>
-          <h1 class="page-hero__title" tabindex="-1">Let's talk</h1>
+          <h1 class="title title--hero" tabindex="-1">
+            <span class="title__light">Let's</span>
+            <span class="title__bold">talk<span class="title__dot">.</span></span>
+          </h1>
           <p class="page-hero__text">Questions about tickets or the event, an idea worth sharing on our stage, or interested in sponsoring the next edition? Pick a form and the right team will get back to you.</p>
         </div>
       </header>
@@ -355,8 +502,8 @@
               <input class="form__trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
               <p class="form__status" role="status" data-form-status hidden></p>
               <button class="btn btn--primary form__submit" type="submit">
-                Send message
-                <svg class="icon"><use href="#icon-arrow"></use></svg>
+                <span>Send message</span>
+                <span class="btn__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
               </button>
             </form>
 
@@ -421,8 +568,8 @@
               <input class="form__trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
               <p class="form__status" role="status" data-form-status hidden></p>
               <button class="btn btn--primary form__submit" type="submit">
-                Send application
-                <svg class="icon"><use href="#icon-arrow"></use></svg>
+                <span>Send application</span>
+                <span class="btn__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
               </button>
             </form>
 
@@ -452,9 +599,9 @@
                 <label class="field__label" for="sponsor-level">Support level</label>
                 <select class="field__input" id="sponsor-level" name="level">
                   <option>Not sure yet</option>
-                  <option>Platinum</option>
-                  <option>Gold</option>
                   <option>Silver</option>
+                  <option>Gold</option>
+                  <option>Platinum</option>
                 </select>
               </div>
               <div class="field">
@@ -479,8 +626,8 @@
               <input class="form__trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
               <p class="form__status" role="status" data-form-status hidden></p>
               <button class="btn btn--primary form__submit" type="submit">
-                Send enquiry
-                <svg class="icon"><use href="#icon-arrow"></use></svg>
+                <span>Send enquiry</span>
+                <span class="btn__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
               </button>
             </form>
           </div>
@@ -498,19 +645,42 @@
     <p class="dialog__text" data-volunteer-text></p>
     <div class="actions">
       <a class="btn btn--primary" href="https://www.instagram.com/tedxki/" target="_blank" rel="noopener">
-        Follow us on Instagram
-        <svg class="icon"><use href="#icon-arrow"></use></svg>
+        <span>Follow us on Instagram</span>
+        <span class="btn__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
       </a>
     </div>
   </dialog>
 
   <footer class="footer">
+    <div class="container newsletter" id="newsletter">
+      <h2 class="title">
+        <span class="title__light">Hear it</span>
+        <span class="title__bold">first<span class="title__dot">.</span></span>
+      </h2>
+      <div class="newsletter__body">
+        <p class="newsletter__text">Be first to know when PARADOX tickets drop, who is speaking, and when volunteer applications open.</p>
+        <form class="newsletter__form" data-newsletter novalidate>
+          <label class="visually-hidden" for="newsletter-email">Your email address</label>
+          <input class="newsletter__input" id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required>
+          <button class="btn btn--primary" type="submit">
+            <span>Subscribe</span>
+            <span class="btn__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+          </button>
+          <input class="form__trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="newsletter__captcha" data-turnstile></div>
+        </form>
+        <p class="newsletter__status" role="status" data-newsletter-status hidden></p>
+        <p class="newsletter__note">Only TEDxKI news, a few times a year. Unsubscribe any time.</p>
+      </div>
+    </div>
+
     <div class="container footer__grid">
       <div class="footer__brand">
         <a class="logo" href="#home" aria-label="TEDxKI home">
-          <span class="logo__tedx">TEDx</span><span class="logo__name">KI</span>
+          <span class="logo__tedx">TED<span class="logo__x">x</span></span><span class="logo__name">KI</span>
         </a>
-        <p class="footer__text">An independently organized TEDx event at Karolinska Institutet, Solna.</p>
+        <p class="footer__x"><span class="footer__x-mark">x</span> = independently organized TED event</p>
+        <p class="footer__text">TEDx is a program of local, self-organized events that bring people together to share a TED-like experience. Speakers never pay to take part.</p>
         <ul class="social">
           <li><a class="social__link" href="https://www.instagram.com/tedxki/" target="_blank" rel="noopener" aria-label="TEDxKI on Instagram"><svg class="icon"><use href="#icon-instagram"></use></svg></a></li>
           <li><a class="social__link" href="https://www.linkedin.com/company/tedxki/posts/" target="_blank" rel="noopener" aria-label="TEDxKI on LinkedIn"><svg class="icon"><use href="#icon-linkedin"></use></svg></a></li>
