@@ -39,7 +39,7 @@ Static site (`index.html`, `style.css`, `script.js`) for GitHub Pages. Everythin
 5. Events
    - [x] Next event block: PARADOX, 17 April 2027, venue, countdown in days, "Notify me for tickets" and "Apply to speak"
    - [ ] PARADOX image from Canva (a drawing of an impossible triangle is in place until we get the file)
-   - [x] Latest event block: Momentum with the new text, 6 speakers / 3 performances / 1 venue
+   - [x] Latest event block: Momentum with the new text, 6 speakers / 1 venue (no performers in 2026)
    - [ ] Newton's cradle image from Canva (an animated cradle drawing is in place until we get the file)
 6. "Help us bring the next stage to life."
    - [x] More sections: 01 Volunteer, 02 Apply to speak, 03 Become a sponsor, 04 Meet the team
