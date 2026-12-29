@@ -28,6 +28,8 @@
   --color-accent: var(--color-primary);
   --color-primary: #eb0028;
   --color-primary-dark: #c20021;
+  /* Deeper red for the big red sections, so a whole screen of red isn't too bright */
+  --color-red-deep: #a8031f;
   --color-white: #ffffff;
   --color-black: #000000;
   --color-ink: #111111;
@@ -229,12 +231,16 @@ h1:focus {
 }
 
 .section--red {
-  --color-text: var(--color-ink);
-  --color-muted: var(--color-ink);
-  --color-border: rgba(17, 17, 17, 0.28);
-  --color-accent: var(--color-ink);
+  --color-text: var(--color-white);
+  --color-muted: rgba(255, 255, 255, 0.85);
+  --color-border: rgba(255, 255, 255, 0.3);
+  --color-accent: var(--color-white);
   color: var(--color-text);
-  background-color: var(--color-primary);
+  background-color: var(--color-red-deep);
+}
+
+.section--red :focus-visible {
+  outline-color: var(--color-white);
 }
 
 /* Type */
@@ -1341,9 +1347,9 @@ h1:focus {
 }
 
 .way:hover .way__arrow {
-  color: var(--color-primary);
-  background-color: var(--color-ink);
-  border-color: var(--color-ink);
+  color: var(--color-red-deep);
+  background-color: var(--color-white);
+  border-color: var(--color-white);
 }
 
 .way:hover .way__arrow .icon {

@@ -42,10 +42,11 @@ Static site (`index.html`, `style.css`, `script.js`) for GitHub Pages. Everythin
 5. Events
    - [x] Next event block: PARADOX, 17 April 2027, venue, countdown in days, "Notify me for tickets" and "Apply to speak"
    - [x] PARADOX poster (same image as on the Events page)
-   - [x] Latest event block: Momentum with the new text, 6 speakers / 1 venue (no performers in 2026)
+   - [x] Latest event block: Momentum with the new text, 6 speakers (performances will be added if their names and YouTube links turn up)
    - [x] Momentum poster (same image as on the Events page)
 6. "Help us bring the next stage to life."
    - [x] More sections: 01 Volunteer, 02 Apply to speak, 03 Become a sponsor, 04 Meet the team
+   - [x] Deeper red (`--color-red-deep`) with white text, because the bright red was too strong for such a big area. The Team page's "Want to join the team." band uses the same red
 7. Partners
    - [x] Partners section at the end of Home: scrolling grey logos of our real 2026 partners
 8. Footer
@@ -66,7 +67,7 @@ Static site (`index.html`, `style.css`, `script.js`) for GitHub Pages. Everythin
   - 2022 CTRL+R: glitches like a screen refresh, then snaps clean
   - 2021 From Mirage to Oasis: fades in through a heat-haze shimmer
 - [x] Date and venue moved up, centred with the paragraph
-- [x] Performers corrected: none in 2026, Xinhe Xiang removed from 2021
+- [x] Performers corrected: none listed for 2026 (no names or video links found, not on Contentful either), Xinhe Xiang removed from 2021
 
 ## Team page
 
@@ -121,7 +122,7 @@ Static site (`index.html`, `style.css`, `script.js`) for GitHub Pages. Everythin
 | Volunteer form link | `script.js`, `VOLUNTEERING.formUrl`; when it is set, all volunteer buttons go to the form |
 | Partners | `script.js`, `SPONSOR_YEARS`; logos in `images/sponsors/` |
 | Newsletter / contact form Worker | `worker/worker.js` (copy of the Cloudflare Worker; paste it into Cloudflare after changing it) |
-| After every change | change the `?v=…` value (now `2026-12-29-6`) on the CSS and JS links in `index.html` so browsers load the new files |
+| After every change | change the `?v=…` value (now `2026-12-29-7`) on the CSS and JS links in `index.html` so browsers load the new files |
 
 ## Newsletter
 
