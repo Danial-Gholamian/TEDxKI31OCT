@@ -57,6 +57,14 @@ Static site (`index.html`, `style.css`, `script.js`) for GitHub Pages. Everythin
 ## Events page
 
 - [x] Real event poster in the header of each year (Paradox, Momentum, Unwritten Letters, Lights Out, Butterfly Effect, CTRL+R, Mirage to Oasis), from the design team's Drive folder
+- [x] Short poster animation for every year (2.6 s, silent, once per visit), made from the poster and inspired by that year's intro; it ends on the poster, which then stays still. Turned off for people who reduce motion
+  - 2027 PARADOX: the two halves slide in from opposite sides and lock together
+  - 2026 Momentum: the poster ripples out from the pendulum ball
+  - 2025 Unwritten Letters: written on line by line
+  - 2024 Lights Out: flickers on like a stage light
+  - 2023 The Butterfly Effect: starts close on the butterfly and pulls back
+  - 2022 CTRL+R: glitches like a screen refresh, then snaps clean
+  - 2021 From Mirage to Oasis: fades in through a heat-haze shimmer
 - [x] Date and venue moved up, centred with the paragraph
 - [x] Performers corrected: none in 2026, Xinhe Xiang removed from 2021
 
@@ -107,12 +115,13 @@ Static site (`index.html`, `style.css`, `script.js`) for GitHub Pages. Everythin
 | --- | --- |
 | Intro video | replace `videos/homepage_video.mp4`, or change the `<source src="…">` inside `intro__video` in `index.html` |
 | Event posters | `images/posters/` (800 × 1000 WebP); set `poster:` on the year in `EVENTS` in `script.js`. Home uses `paradox.webp` and `momentum.webp` in `index.html` |
+| Year intro animation | made from the posters by `bash tools/make-intros.sh` (needs ffmpeg) → `videos/intros/<year>.mp4`; run it again after changing a poster. Each year's `intro:` line in `EVENTS` switches it on; remove the line to show only the poster |
 | Team group photo per year | `script.js`, in `TEAMS` add `photo: 'images/team/team-2025.webp'` to that year |
 | Next event date / countdown | `index.html` (`data-countdown="2027-04-17"` and the facts) and the 2027 entry in `EVENTS` in `script.js` |
 | Volunteer form link | `script.js`, `VOLUNTEERING.formUrl`; when it is set, all volunteer buttons go to the form |
 | Partners | `script.js`, `SPONSOR_YEARS`; logos in `images/sponsors/` |
 | Newsletter / contact form Worker | `worker/worker.js` (copy of the Cloudflare Worker; paste it into Cloudflare after changing it) |
-| After every change | change the `?v=…` value (now `2026-12-29-2`) on the CSS and JS links in `index.html` so browsers load the new files |
+| After every change | change the `?v=…` value (now `2026-12-29-6`) on the CSS and JS links in `index.html` so browsers load the new files |
 
 ## Newsletter
 

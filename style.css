@@ -1499,12 +1499,39 @@ h1:focus {
 }
 
 .event__poster {
-  display: block;
+  position: relative;
   width: 100%;
   max-width: 260px;
-  height: auto;
   aspect-ratio: 4 / 5;
+  overflow: hidden;
   background-color: #000000;
+}
+
+.event__poster img,
+.event__poster video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.6s ease;
+}
+
+.event__poster img {
+  object-fit: cover;
+}
+
+/* Intro animation (if the year has one): it replaces the poster until it ends on the same image */
+.event__poster video {
+  object-fit: cover;
+  opacity: 0;
+}
+
+.event__poster.is-intro video {
+  opacity: 1;
+}
+
+.event__poster.is-intro img {
+  opacity: 0;
 }
 
 .event__intro {

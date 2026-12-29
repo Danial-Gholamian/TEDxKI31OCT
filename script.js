@@ -12,6 +12,7 @@ const EVENTS = [
     year: 2027,
     theme: "Paradox: The Beauty of Contradiction",
     poster: "images/posters/paradox.webp",
+    intro: "videos/intros/2027.mp4",
     date: "17 April 2027",
     venue: "Karolinska Institutet, Solna",
     summary: "Opposing truths coexist across science, AI, technology and society. By embracing complexity rather than avoiding it, we open the door to new ideas.",
@@ -23,6 +24,7 @@ const EVENTS = [
     year: 2026,
     theme: "Momentum: Ideas in Motion",
     poster: "images/posters/momentum.webp",
+    intro: "videos/intros/2026.mp4",
     date: "18 April 2026",
     venue: "Medicinska Föreningen Aula",
     summary: "The theme for this year “Momentum” describes the invisible force that turns sparks into revolutions, ideas into action, and individuals into movements. Momentum is more than just the physics phenomenon of force or speed of an object in motion. It is the direction, purpose, and persistence that drives our actions to achieve a result.",
@@ -45,6 +47,7 @@ const EVENTS = [
     year: 2025,
     theme: "Unwritten Letters: Voicing the Unspoken",
     poster: "images/posters/letters.webp",
+    intro: "videos/intros/2025.mp4",
     date: "29 March 2025",
     venue: "Aula Medica",
     summary: "Our lives are filled with thoughts, emotions, and reflections that often remain unexpressed. TEDxKI’s theme, “Unwritten Letters: Voicing the Unspoken,” invites speakers to explore these hidden truths, like letters never sent or words left unsaid. From personal reflections to bold ideas, this theme delves into the stories and perspectives that challenge, inspire, and connect us.",
@@ -70,6 +73,7 @@ const EVENTS = [
     year: 2024,
     theme: "Lights Out",
     poster: "images/posters/lights.webp",
+    intro: "videos/intros/2024.mp4",
     date: "23 March 2024",
     venue: "Aula Medica",
     summary: "What Happens Now? From personal journeys to societal shifts, this theme delves into the profound question: what do we do when the familiar light dims, and we're faced with uncertainty? Join us on a journey through life's uncharted moments on March, 23rd 2024 - mark your calendars now! Get ready to explore how we #challenge adversity, #overcome obstacles, and #thrive in the path of uncertainty.",
@@ -93,6 +97,7 @@ const EVENTS = [
     year: 2023,
     theme: "The Butterfly Effect",
     poster: "images/posters/butterfly.webp",
+    intro: "videos/intros/2023.mp4",
     date: "17 March 2023",
     venue: "Aula Medica",
     summary: "How a small change can impact the whole world. Have you ever had one moment that you look back on now and think how big of an impact it had on your life? What if you dared to #believe in something impossible? Join us on a journey on how a small #act can #evolve into something incredible. We are living in an ever changing world that requires innovative ideas that can tackle global challenges.",
@@ -116,6 +121,7 @@ const EVENTS = [
     year: 2022,
     theme: "CTRL+R",
     poster: "images/posters/ctrl.webp",
+    intro: "videos/intros/2022.mp4",
     date: "18 March 2022",
     venue: "Aula Medica",
     summary: "CTRL+R, the symbol for refreshing. How often have you been stuck on a page and had to restart your browser? We've all been there. But what if we're stuck in reality? Today more than ever, we are aware that sometimes we need to #reload , #recharge or #refresh our lives, environment, and system. We are stuck between global crises like the pandemic, recession and climate change.",
@@ -136,6 +142,7 @@ const EVENTS = [
     year: 2021,
     theme: "From Mirage To Oasis",
     poster: "images/posters/mirage.webp",
+    intro: "videos/intros/2021.mp4",
     date: "17 March 2021",
     venue: "Aula Medica",
     summary: "TEDxKI’s From Mirage to Oasis was the first TEDx event to be held at Karolinska Institutet in a decade! Presented virtually during the pandemic, the event seeked to explore the process of pursuit, discovery, and transformation through short varied talks and many opportunities to mingle with fellow attendees.",
@@ -1021,17 +1028,60 @@ function renderFact(iconName, label, value) {
   return el('div', { class: 'fact' }, icon(iconName), el('div', {}, el('dt', { text: label }), el('dd', { text: value })));
 }
 
+const playedIntros = new Set();
+
 function renderPoster(event) {
   if (!event.poster) return null;
-  return el('img', {
-    class: 'event__poster',
-    src: event.poster,
-    alt: `${event.theme.split(':')[0].trim()} poster`,
-    width: 800,
-    height: 1000,
-    loading: 'lazy',
-    decoding: 'async',
-  });
+  const poster = el(
+    'div',
+    { class: 'event__poster' },
+    el('img', {
+      src: event.poster,
+      alt: `${event.theme.split(':')[0].trim()} poster`,
+      width: 800,
+      height: 1000,
+      loading: 'lazy',
+      decoding: 'async',
+    }),
+  );
+  if (event.intro && !reducedMotion.matches && !playedIntros.has(event.year)) addIntro(poster, event);
+  return poster;
+}
+
+// The year's intro animation (made from its poster) plays once per visit, the first time the poster
+// is on screen, and ends on the poster itself. If the video can't play in time, the poster shows instead.
+// The clip is downloaded whole first (they are small), so it never stalls halfway on any server.
+function addIntro(poster, event) {
+  const video = el('video', { muted: true, playsinline: true, disablepictureinpicture: true, 'aria-hidden': 'true' });
+  video.muted = true;
+  poster.classList.add('is-intro');
+  let done = false;
+  const end = () => {
+    done = true;
+    video.pause();
+    poster.classList.remove('is-intro');
+  };
+  video.addEventListener('ended', end);
+  video.addEventListener('error', end);
+  poster.append(video);
+
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    playedIntros.add(event.year);
+    fetch(event.intro)
+      .then((response) => (response.ok ? response.blob() : Promise.reject(new Error(response.status))))
+      .then((clip) => {
+        if (done) return undefined;
+        video.src = URL.createObjectURL(clip);
+        return video.play();
+      })
+      .catch(end);
+    setTimeout(() => {
+      if (!video.currentTime) end();
+    }, 3000);
+  }, { threshold: 0.5 });
+  observer.observe(poster);
 }
 
 function renderEvent(event) {
