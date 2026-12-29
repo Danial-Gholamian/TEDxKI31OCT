@@ -11,7 +11,7 @@ const EVENTS = [
   {
     year: 2027,
     theme: "Paradox: The Beauty of Contradiction",
-    art: "paradox",
+    poster: "images/posters/paradox.webp",
     date: "17 April 2027",
     venue: "Karolinska Institutet, Solna",
     summary: "Opposing truths coexist across science, AI, technology and society. By embracing complexity rather than avoiding it, we open the door to new ideas.",
@@ -22,7 +22,7 @@ const EVENTS = [
   {
     year: 2026,
     theme: "Momentum: Ideas in Motion",
-    art: "momentum",
+    poster: "images/posters/momentum.webp",
     date: "18 April 2026",
     venue: "Medicinska Föreningen Aula",
     summary: "The theme for this year “Momentum” describes the invisible force that turns sparks into revolutions, ideas into action, and individuals into movements. Momentum is more than just the physics phenomenon of force or speed of an object in motion. It is the direction, purpose, and persistence that drives our actions to achieve a result.",
@@ -44,7 +44,7 @@ const EVENTS = [
   {
     year: 2025,
     theme: "Unwritten Letters: Voicing the Unspoken",
-    art: "letters",
+    poster: "images/posters/letters.webp",
     date: "29 March 2025",
     venue: "Aula Medica",
     summary: "Our lives are filled with thoughts, emotions, and reflections that often remain unexpressed. TEDxKI’s theme, “Unwritten Letters: Voicing the Unspoken,” invites speakers to explore these hidden truths, like letters never sent or words left unsaid. From personal reflections to bold ideas, this theme delves into the stories and perspectives that challenge, inspire, and connect us.",
@@ -69,7 +69,7 @@ const EVENTS = [
   {
     year: 2024,
     theme: "Lights Out",
-    art: "lights",
+    poster: "images/posters/lights.webp",
     date: "23 March 2024",
     venue: "Aula Medica",
     summary: "What Happens Now? From personal journeys to societal shifts, this theme delves into the profound question: what do we do when the familiar light dims, and we're faced with uncertainty? Join us on a journey through life's uncharted moments on March, 23rd 2024 - mark your calendars now! Get ready to explore how we #challenge adversity, #overcome obstacles, and #thrive in the path of uncertainty.",
@@ -92,7 +92,7 @@ const EVENTS = [
   {
     year: 2023,
     theme: "The Butterfly Effect",
-    art: "butterfly",
+    poster: "images/posters/butterfly.webp",
     date: "17 March 2023",
     venue: "Aula Medica",
     summary: "How a small change can impact the whole world. Have you ever had one moment that you look back on now and think how big of an impact it had on your life? What if you dared to #believe in something impossible? Join us on a journey on how a small #act can #evolve into something incredible. We are living in an ever changing world that requires innovative ideas that can tackle global challenges.",
@@ -115,7 +115,7 @@ const EVENTS = [
   {
     year: 2022,
     theme: "CTRL+R",
-    art: "ctrl",
+    poster: "images/posters/ctrl.webp",
     date: "18 March 2022",
     venue: "Aula Medica",
     summary: "CTRL+R, the symbol for refreshing. How often have you been stuck on a page and had to restart your browser? We've all been there. But what if we're stuck in reality? Today more than ever, we are aware that sometimes we need to #reload , #recharge or #refresh our lives, environment, and system. We are stuck between global crises like the pandemic, recession and climate change.",
@@ -135,7 +135,7 @@ const EVENTS = [
   {
     year: 2021,
     theme: "From Mirage To Oasis",
-    art: "mirage",
+    poster: "images/posters/mirage.webp",
     date: "17 March 2021",
     venue: "Aula Medica",
     summary: "TEDxKI’s From Mirage to Oasis was the first TEDx event to be held at Karolinska Institutet in a decade! Presented virtually during the pandemic, the event seeked to explore the process of pursuit, discovery, and transformation through short varied talks and many opportunities to mingle with fellow attendees.",
@@ -402,16 +402,15 @@ const SPONSOR_YEARS = [
   {
     year: 2026,
     sponsors: [
-      { name: 'Karolinska Institutet', logo: 'images/sponsors/karolinska-institutet.png', url: 'https://ki.se' },
+      { name: 'Eucerin', logo: 'images/sponsors/eucerin.png', url: 'https://www.eucerin.se' },
+      { name: 'The Humble Co.', logo: 'images/sponsors/the-humble-co.png', url: 'https://www.thehumble.co' },
       { name: 'Takeda', logo: 'images/sponsors/takeda.png', url: 'https://www.takeda.com' },
-      { name: 'Pixelgen Technologies', logo: 'images/sponsors/pixelgen.png', url: 'https://www.pixelgen.com' },
-      { name: 'Naprapathögskolan', logo: 'images/sponsors/naprapathogskolan.png', url: 'https://www.naprapathogskolan.se' },
+      { name: 'Sarem Consulting', logo: 'images/sponsors/sarem.png', url: '' },
       { name: 'Hemköp', logo: 'images/sponsors/hemkop.png', url: 'https://www.hemkop.se' },
       { name: 'Vitamin Well', logo: 'images/sponsors/vitamin-well.png', url: 'https://www.vitaminwell.com' },
-      { name: "Nick's", logo: 'images/sponsors/nicks.png', url: 'https://nicks.com' },
-      { name: 'Dig', logo: 'images/sponsors/dig.png', url: 'https://digsnacks.com/' },
-      { name: 'Pureness', logo: 'images/sponsors/pureness.png', url: 'https://www.pureness.se/' },
-      { name: 'The Humble Co.', logo: 'images/sponsors/the-humble-co.png', url: 'https://www.thehumble.co' },
+      { name: 'Great Earth', logo: 'images/sponsors/great-earth.png', url: 'https://www.greatearth.se' },
+      { name: 'RE:DO', logo: 'images/sponsors/redo.png', url: 'https://www.redofoods.se' },
+      { name: 'Uniqorna', logo: 'images/sponsors/uniqorna.jpg', url: 'https://uniqorna.com' },
     ],
   },
 ];
@@ -429,44 +428,6 @@ const PAGE_ALIASES = {
 const VOLUNTEERING = {
   formUrl: '',
   soonText: 'Applications for volunteers for the 2027 event will open soon. Follow us to hear the moment they do.',
-};
-const ART = {
-  paradox: {
-    box: '0 0 240 300',
-    svg: '<path class="art-line" d="M26.7 247.0L64.0 182.3L101.3 117.7L138.7 182.3L176.0 182.3L101.3 53.0L82.7 85.3L26.7 182.3L8.0 214.7Z"/><path class="art-red" d="M213.3 182.3L138.7 53.0L101.3 53.0L176.0 182.3L64.0 182.3L82.7 214.7L232.0 214.7Z"/><path class="art-ink" d="M26.7 247.0L64.0 247.0L213.3 247.0L232.0 214.7L82.7 214.7L64.0 182.3ZM64.0 182.3L101.3 182.3L120.0 150.0L101.3 117.7Z"/>',
-  },
-  momentum: {
-    box: '0 0 240 300',
-    svg: '<circle class="art-dots art-dots--faint" cx="120" cy="176" r="36"/><path class="art-dots" d="M120 140A36 36 0 0 1 120 212"/><circle class="art-dots art-dots--faint" cx="120" cy="176" r="47"/><path class="art-dots" d="M120 129A47 47 0 0 1 120 223"/><circle class="art-dots art-dots--faint" cx="120" cy="176" r="58"/><path class="art-dots" d="M120 118A58 58 0 0 1 120 234"/><circle class="art-dots art-dots--faint" cx="120" cy="176" r="69"/><path class="art-dots" d="M120 107A69 69 0 0 1 120 245"/><circle class="art-dots art-dots--faint" cx="120" cy="176" r="80"/><path class="art-dots" d="M120 96A80 80 0 0 1 120 256"/><circle class="art-dots art-dots--faint" cx="120" cy="176" r="91"/><path class="art-dots" d="M120 85A91 91 0 0 1 120 267"/><circle class="art-dots art-dots--faint" cx="120" cy="176" r="102"/><path class="art-dots" d="M120 74A102 102 0 0 1 120 278"/><circle class="art-dots art-dots--faint" cx="120" cy="176" r="113"/><path class="art-dots" d="M120 63A113 113 0 0 1 120 289"/><g transform="translate(120 0)"><g class="art-sway"><path class="art-line" d="M0 0V154"/><circle class="art-ball" cx="0" cy="176" r="22"/><circle class="art-ball-light" cx="-7" cy="168" r="11"/><circle class="art-shine" cx="-9" cy="165" r="3.5"/></g></g>',
-  },
-  letters: {
-    box: '0 0 240 300',
-    svg: '<g class="art-float"><rect class="art-line art-bg" x="62" y="52" width="116" height="118"/><path class="art-faint" d="M78 76H162M78 92H162M78 108H140"/></g><path class="art-line art-bg" d="M40 112H200V232H40Z"/><path class="art-faint" d="M40 232L104 178M200 232L136 178"/><path class="art-line" d="M40 112L120 176L200 112"/><circle class="art-red" cx="120" cy="176" r="15"/><circle class="art-seal" cx="120" cy="176" r="8"/>',
-  },
-  lights: {
-    box: '0 0 240 300',
-    svg: '<path class="art-faint art-rays" d="M120 36V54M62 60L75 73M178 60L165 73M38 118H56M184 118H202"/><path class="art-line" d="M96 186C96 168 70 154 70 120A50 50 0 0 1 170 120C170 154 144 168 144 186Z"/><path class="art-line" d="M98 198H142M100 210H140M106 222H134"/><path class="art-red-line art-flicker" d="M104 150L110 128L116 150L122 128L128 150L134 128L140 150"/><path class="art-faint" d="M104 150V186M140 150V186"/>',
-  },
-  butterfly: {
-    box: '0 0 240 300',
-    svg: '<path class="art-dots" d="M30 270C70 268 92 240 108 214"/><g class="art-flap-left"><path class="art-red" d="M118 124C96 76 44 64 40 104C36 138 82 150 118 142Z"/><path class="art-red" d="M118 150C92 156 62 182 78 206C92 226 114 196 118 168Z"/></g><g class="art-flap-right"><path class="art-line" d="M122 124C144 76 196 64 200 104C204 138 158 150 122 142Z"/><path class="art-line" d="M122 150C148 156 178 182 162 206C148 226 126 196 122 168Z"/></g><path class="art-line art-thick" d="M120 116V196"/><path class="art-line" d="M119 116C112 96 104 88 94 84M121 116C128 96 136 88 146 84"/>',
-  },
-  ctrl: {
-    box: '0 0 240 300',
-    svg: '<g class="art-spin"><path class="art-red-line art-thick" d="M151 96A34 34 0 1 1 141 72"/><path class="art-red" d="M134 58L152 70L136 84Z"/></g><rect class="art-line" x="24" y="160" width="90" height="64" rx="10"/><path class="art-faint" d="M32 168H106V208H32Z"/><text class="art-text" x="69" y="198" text-anchor="middle">ctrl</text><text class="art-text art-text--big" x="132" y="203" text-anchor="middle">+</text><rect class="art-red-line" x="150" y="160" width="66" height="64" rx="10"/><text class="art-text art-text--big art-text--red" x="183" y="204" text-anchor="middle">R</text>',
-  },
-  mirage: {
-    box: '0 0 240 300',
-    svg: '<circle class="art-red" cx="120" cy="128" r="62"/><path class="art-bg" d="M50 150H190V156H50ZM50 166H190V174H50ZM50 182H190V192H50Z"/><path class="art-line" d="M0 194C52 176 92 204 140 188S214 176 240 184"/><path class="art-faint" d="M0 222C64 206 120 230 240 212"/><path class="art-dots art-shimmer" d="M70 248H170M88 262H152M104 276H136"/>',
-  },
-  cradle: {
-    box: '0 0 240 250',
-    svg: '<path class="art-line" d="M40 30H200M48 30V226M192 30V226M24 226H216"/><g transform="translate(72 30)"><g class="art-swing-left"><path class="art-line art-thin" d="M0 0V150"/><circle class="art-red" cx="0" cy="162" r="12"/></g></g><g transform="translate(96 30)"><g class=""><path class="art-line art-thin" d="M0 0V150"/><circle class="art-line" cx="0" cy="162" r="12"/></g></g><g transform="translate(120 30)"><g class=""><path class="art-line art-thin" d="M0 0V150"/><circle class="art-line" cx="0" cy="162" r="12"/></g></g><g transform="translate(144 30)"><g class=""><path class="art-line art-thin" d="M0 0V150"/><circle class="art-line" cx="0" cy="162" r="12"/></g></g><g transform="translate(168 30)"><g class="art-swing-right"><path class="art-line art-thin" d="M0 0V150"/><circle class="art-red" cx="0" cy="162" r="12"/></g></g>',
-  },
-  aula: {
-    box: '0 0 900 300',
-    svg: '<path class="art-faint" d="M748 47L756 51L776 42M782 41L804 51L828 40L852 51L860 47M663 63L672 67L692 58M698 57L720 67L744 56L768 67L792 56L816 67L840 56L860 65M562 82L564 83L568 81M596 76L612 83L636 72L660 83L684 72L708 83L732 72L756 83L780 72L804 83L828 72L852 83L860 79M478 98L480 99L485 97M512 92L528 99L552 88L576 99L600 88L624 99L648 88L672 99L696 88L720 99L744 88L768 99L792 88L816 99L840 88L860 97M411 111L420 115L441 105M445 105L468 115L492 104L516 115L540 104L564 115L588 104L612 115L636 104L660 115L684 104L708 115L732 104L756 115L780 104L804 115L828 104L852 115L860 111M327 127L336 131L358 121M361 120L384 131L408 120L432 131L456 120L480 131L504 120L528 131L552 120L576 131L600 120L624 131L648 120L672 131L696 120L720 131L744 120L768 131L792 120L816 131L840 120L860 129M226 146L228 147L234 145M260 140L276 147L300 136L324 147L348 136L372 147L396 136L420 147L444 136L468 147L492 136L516 147L540 136L564 147L588 136L612 147L636 136L660 147L684 136L708 147L732 136L756 147L780 136L804 147L828 136L852 147L860 143M142 162L144 163L150 160M176 156L192 163L216 152L240 163L264 152L288 163L312 152L336 163L360 152L384 163L408 152L432 163L456 152L480 163L504 152L528 163L552 152L576 163L600 152L624 163L648 152L672 163L696 152L720 163L744 152L768 163L792 152L816 163L840 152L860 161M110 169L132 179L156 168L180 179L204 168L228 179L252 168L276 179L300 168L324 179L348 168L372 179L396 168L420 179L444 168L468 179L492 168L516 179L540 168L564 179L588 168L612 179L636 168L660 179L684 168L708 179L732 168L756 179L780 168L804 179L828 168L852 179L860 175M102 193L120 184L144 195L168 184L192 195L216 184L240 195L264 184L288 195L312 184L336 195L360 184L384 195L408 184L432 195L456 184L480 195L504 184L528 195L552 184L576 195L600 184L624 195L648 184L672 195L696 184L720 195L744 184L768 195L792 184L816 195L840 184L860 193M97 205L108 200L132 211L156 200L180 211L204 200L228 211L252 200L276 211L300 200L324 211L348 200L372 211L396 200L420 211L444 200L468 211L492 200L516 211L540 200L564 211L588 200L612 211L636 200L660 211L684 200L708 211L732 200L756 211L780 200L804 211L828 200L852 211L860 207M91 225L96 227L120 216L144 227L168 216L192 227L216 216L240 227L264 216L288 227L312 216L336 227L360 216L384 227L408 216L432 227L456 216L480 227L504 216L528 227L552 216L576 227L600 216L624 227L648 216L672 227L696 216L720 227L744 216L768 227L792 216L816 227L840 216L860 225M85 243L108 232L132 243L156 232L180 243L204 232L228 243L252 232L276 243L300 232L324 243L348 232L372 243L396 232L420 243L444 232L468 243L492 232L516 243L540 232L564 243L588 232L612 243L636 232L660 243L684 232L708 243L732 232L756 243L780 232L804 243L828 232L852 243L860 239M81 252L96 259L120 248L144 259L168 248L192 259L216 248L240 259L264 248L288 259L312 248L336 259L360 248L384 259L408 248L432 259L456 248L480 259L504 248L528 259L552 248L576 259L600 248L624 259L648 248L672 259L696 248L720 259L744 248L768 259L792 248L816 259L840 248L860 257M75 271L84 275L108 264L132 275L156 264L180 275L204 264L228 275L252 264L276 275L300 264L324 275L348 264L372 275L396 264L420 275L444 264L468 275L492 264L516 275L540 264L564 275L588 264L612 275L636 264L660 275L684 264L708 275L732 264L756 275L780 264L804 275L828 264L852 275L860 271M72 280L85 286M107 286L120 280L133 286M155 286L168 280L181 286M203 286L216 280L229 286M251 286L264 280L277 286M299 286L312 280L325 286M347 286L360 280L373 286M395 286L408 280L421 286M443 286L456 280L469 286M491 286L504 280L517 286M539 286L552 280L565 286M587 286L600 280L613 286M635 286L648 280L661 286M683 286L696 280L709 286M731 286L744 280L757 286M779 286L792 280L805 286M827 286L840 280L853 286"/><path class="art-line" d="M70 286L110 168L860 26L860 286"/><path class="art-line" d="M0 286H900"/><circle class="art-line" cx="40" cy="248" r="22"/><path class="art-line" d="M40 270V286"/><circle class="art-line" cx="884" cy="256" r="16"/><path class="art-line" d="M884 272V286"/>',
-  },
 };
 
 const DESKTOP_QUERY = '(min-width: 860px)';
@@ -573,26 +534,6 @@ function linkedinButton(person) {
     },
     icon('linkedin'),
   );
-}
-
-/* Drawings: the SVG strings in ART are fixed text written for this site */
-
-function renderArt(name) {
-  const art = ART[name];
-  if (!art) return null;
-  const doc = new DOMParser().parseFromString(`<svg xmlns="${SVG_NS}" viewBox="${art.box}">${art.svg}</svg>`, 'image/svg+xml');
-  const svg = document.importNode(doc.documentElement, true);
-  svg.setAttribute('class', `art art--${name}`);
-  svg.setAttribute('aria-hidden', 'true');
-  svg.setAttribute('focusable', 'false');
-  return svg;
-}
-
-function initArt() {
-  document.querySelectorAll('[data-art]').forEach((slot) => {
-    const svg = renderArt(slot.dataset.art);
-    if (svg) slot.replaceChildren(svg);
-  });
 }
 
 /* Header, navigation, pages */
@@ -824,8 +765,10 @@ function initHero() {
 function createMarquee(root, items, renderItem, speed) {
   if (!root || !items.length) return;
   const first = el('div', { class: 'marquee__set' }, items.map(renderItem));
+  // The copy makes the loop seamless. The mouse can hover and click it like the first set;
+  // screen readers and the Tab key skip it so they meet each item once.
   const copy = el('div', { class: 'marquee__set', 'aria-hidden': 'true' }, items.map(renderItem));
-  copy.inert = true;
+  copy.querySelectorAll('a').forEach((link) => link.setAttribute('tabindex', '-1'));
   const track = el('div', { class: 'marquee__track' }, first, copy);
   root.replaceChildren(track);
 
@@ -1079,14 +1022,16 @@ function renderFact(iconName, label, value) {
 }
 
 function renderPoster(event) {
-  const art = renderArt(event.art);
-  if (!art) return null;
-  return el(
-    'figure',
-    { class: 'event__poster', 'aria-hidden': 'true' },
-    art,
-    el('figcaption', { class: 'event__poster-name', text: event.theme.split(':')[0].trim() }),
-  );
+  if (!event.poster) return null;
+  return el('img', {
+    class: 'event__poster',
+    src: event.poster,
+    alt: `${event.theme.split(':')[0].trim()} poster`,
+    width: 800,
+    height: 1000,
+    loading: 'lazy',
+    decoding: 'async',
+  });
 }
 
 function renderEvent(event) {
@@ -1715,7 +1660,6 @@ function setCurrentYear() {
   });
 }
 
-initArt();
 initHeader();
 initNavigation();
 initForms();

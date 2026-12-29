@@ -38,12 +38,12 @@ Static site (`index.html`, `style.css`, `script.js`) for GitHub Pages. Everythin
 4. Banner "One community. Many perspectives."
    - [x] Lines slide in from the sides while scrolling (like "Why Choose Stockholm")
    - [x] Numbers on black with white text, counting up fast from 0
-   - [x] Aula Medica line drawing
+   - [x] Aula Medica outline from the design team (`images/aula-medica.svg`)
 5. Events
    - [x] Next event block: PARADOX, 17 April 2027, venue, countdown in days, "Notify me for tickets" and "Apply to speak"
-   - [ ] PARADOX image from Canva (a drawing of an impossible triangle is in place until we get the file)
+   - [x] PARADOX poster (same image as on the Events page)
    - [x] Latest event block: Momentum with the new text, 6 speakers / 1 venue (no performers in 2026)
-   - [ ] Newton's cradle image from Canva (an animated cradle drawing is in place until we get the file)
+   - [x] Momentum poster (same image as on the Events page)
 6. "Help us bring the next stage to life."
    - [x] More sections: 01 Volunteer, 02 Apply to speak, 03 Become a sponsor, 04 Meet the team
 7. Partners
@@ -56,7 +56,7 @@ Static site (`index.html`, `style.css`, `script.js`) for GitHub Pages. Everythin
 
 ## Events page
 
-- [x] Poster drawing in the header of each year (Paradox, Momentum, Unwritten Letters, Lights Out, Butterfly Effect, CTRL+R, Mirage to Oasis)
+- [x] Real event poster in the header of each year (Paradox, Momentum, Unwritten Letters, Lights Out, Butterfly Effect, CTRL+R, Mirage to Oasis), from the design team's Drive folder
 - [x] Date and venue moved up, centred with the paragraph
 - [x] Performers corrected: none in 2026, Xinhe Xiang removed from 2021
 
@@ -78,8 +78,10 @@ Static site (`index.html`, `style.css`, `script.js`) for GitHub Pages. Everythin
 - [x] Phone animation replaced by a simple carousel, one sponsor at a time, moved up under the header
 - [x] Brochure values: Visibility, Impact, Networking
 - [x] Tiers in the same text style, Silver first and Platinum last
-- [x] "Our partners in 2026." with only the 10 real partners from our website (not the Contentful ones)
-- [x] Every partner logo links to its website (Dig → digsnacks.com, Pureness → pureness.se added)
+- [x] "Our partners in 2026." with the 9 partners from the sponsor strip on tedxki.com: Eucerin, The Humble Co., Takeda, Sarem Consulting, Hemköp, Vitamin Well, Great Earth, RE:DO, Uniqorna
+- [x] Partners that were wrong (KI, Pixelgen, Naprapathögskolan, Nick's, Dig, Pureness) removed
+- [ ] Website link for Sarem Consulting: saremconsulting.com shows a Wix "domain not connected" error, so the logo has no link for now (add it in `SPONSOR_YEARS` when their site works)
+- [ ] Uniqorna logo with a transparent background (the one we have is a black square)
 
 ## Contact page
 
@@ -104,14 +106,13 @@ Static site (`index.html`, `style.css`, `script.js`) for GitHub Pages. Everythin
 | What | Where |
 | --- | --- |
 | Intro video | replace `videos/homepage_video.mp4`, or change the `<source src="…">` inside `intro__video` in `index.html` |
-| PARADOX image | `index.html`, replace `<div class="next__art" data-art="paradox"></div>` with `<img src="images/paradox.webp" alt="">` |
-| Momentum image | `index.html`, replace `<div class="latest__art" data-art="cradle"></div>` with `<img src="images/momentum.webp" alt="">` |
+| Event posters | `images/posters/` (800 × 1000 WebP); set `poster:` on the year in `EVENTS` in `script.js`. Home uses `paradox.webp` and `momentum.webp` in `index.html` |
 | Team group photo per year | `script.js`, in `TEAMS` add `photo: 'images/team/team-2025.webp'` to that year |
 | Next event date / countdown | `index.html` (`data-countdown="2027-04-17"` and the facts) and the 2027 entry in `EVENTS` in `script.js` |
 | Volunteer form link | `script.js`, `VOLUNTEERING.formUrl`; when it is set, all volunteer buttons go to the form |
 | Partners | `script.js`, `SPONSOR_YEARS`; logos in `images/sponsors/` |
 | Newsletter / contact form Worker | `worker/worker.js` (copy of the Cloudflare Worker; paste it into Cloudflare after changing it) |
-| After every change | change the `?v=…` value (now `2026-12-28-3`) on the CSS and JS links in `index.html` so browsers load the new files |
+| After every change | change the `?v=…` value (now `2026-12-29-2`) on the CSS and JS links in `index.html` so browsers load the new files |
 
 ## Newsletter
 
