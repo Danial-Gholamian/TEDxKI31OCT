@@ -41,7 +41,11 @@ const EVENTS = [
       { name: "Riti  Chatterjee", caption: "Host", photo: "https://images.ctfassets.net/4fo2kk5ozptr/eHLoy1arCQ05lrcJ3V517/a2c48c335ce8cee0bfc953fc3a421446/7.jpg?fm=webp&q=80&w=600", linkedin: "" },
       { name: "Robert “Bob” Harris", caption: "Host", photo: "https://images.ctfassets.net/4fo2kk5ozptr/7B6UfwOrDwD4yZ0Lpy1jxl/61a8037decd7e8848a5b7df498885fe8/8.jpg?fm=webp&q=80&w=600", linkedin: "" },
     ],
-    performers: [],
+    // 2026 performances were not filmed, so there are no video links
+    performers: [
+      { name: "Johan Ståhl", caption: "Swedish Illusionist", photo: "https://images.ctfassets.net/4fo2kk5ozptr/7dNT2z7rx9QJAi2Ir4JC9i/00831394e87912ac3ace90f5037d01fc/2.jpg?fm=webp&q=80&w=600", video: "", linkedin: "" },
+      { name: "Gravity Dance Studio", caption: "Dance Group", photo: "https://images.ctfassets.net/4fo2kk5ozptr/5DMkixj3nm0EFrh3oravsB/1c31d39b3e8eadeede9d3faa684e9be7/4.jpg?fm=webp&q=80&w=600", video: "", linkedin: "" },
+    ],
   },
   {
     year: 2025,

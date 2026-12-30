@@ -42,7 +42,7 @@ Static site (`index.html`, `style.css`, `script.js`) for GitHub Pages. Everythin
 5. Events
    - [x] Next event block: PARADOX, 17 April 2027, venue, countdown in days, "Notify me for tickets" and "Apply to speak"
    - [x] PARADOX poster (same image as on the Events page)
-   - [x] Latest event block: Momentum with the new text, 6 speakers (performances will be added if their names and YouTube links turn up)
+   - [x] Latest event block: Momentum with the new text, 6 speakers / 2 performances
    - [x] Momentum poster (same image as on the Events page)
 6. "Help us bring the next stage to life."
    - [x] More sections: 01 Volunteer, 02 Apply to speak, 03 Become a sponsor, 04 Meet the team
@@ -67,7 +67,7 @@ Static site (`index.html`, `style.css`, `script.js`) for GitHub Pages. Everythin
   - 2022 CTRL+R: glitches like a screen refresh, then snaps clean
   - 2021 From Mirage to Oasis: fades in through a heat-haze shimmer
 - [x] Date and venue moved up, centred with the paragraph
-- [x] Performers corrected: none listed for 2026 (no names or video links found, not on Contentful either), Xinhe Xiang removed from 2021
+- [x] Performers corrected: 2026 has Johan Ståhl and Gravity Dance Studio (performances were not filmed, so no video links), Xinhe Xiang removed from 2021
 
 ## Team page
 
